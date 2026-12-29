@@ -46,6 +46,11 @@ final class UserCrudControllerTest extends CrudControllerTestCase
         $page = $this->client->request('GET', $this->generateNewFormUrl());
         $sections = $page->filter('.form-fieldset');
         self::assertSame(['User Data', 'Memberships'], $sections->filter('.form-fieldset-title')->each(static fn (Crawler $title) => $title->text()));
+        self::assertSelectorExists('#User_username.form-control');
+        self::assertSelectorExists('#User_fullName.form-control');
+        self::assertSelectorExists('#User_email.form-control');
+        self::assertSelectorExists('#User_active');
+        self::assertSelectorExists('.form-group #User_username');
         self::assertCount(1, $sections->eq(0)->filter('#User_newPassword_first'));
         self::assertCount(7, $sections->eq(1)->filter('table[aria-label="Memberships"] th'));
         $prototype = $page->filter('[data-ea-collection-field]')->attr('data-prototype');

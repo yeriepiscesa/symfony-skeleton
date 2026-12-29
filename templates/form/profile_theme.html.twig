@@ -1,17 +1,23 @@
-{% use 'form_div_layout.html.twig' %}
-
 {%- block profile_row -%}
     {%- if form.parent -%}
         {{- form_errors(form.parent) -}}
     {%- endif -%}
     {{- form_errors(form) -}}
-    {{- block('form_row') -}}
+    <div class="form-group">
+        {{- form_label(form) -}}
+        <div class="form-widget">
+            {{- form_widget(form) -}}
+            {{- form_help(form) -}}
+        </div>
+    </div>
 {%- endblock -%}
 
 {%- block profile_region_widget -%}
     <div class="profile-region-block">
         <div class="profile-region" data-region-search="{{ region_search_url }}">
-            {{- block('form_widget_compound') -}}
+            {%- for child in form -%}
+                {{- form_row(child) -}}
+            {%- endfor -%}
             <p>
                 <label>
                     {{ 'Search city'|trans }}
@@ -86,5 +92,7 @@
     {%- if photo_url -%}
         <p><img src="{{ photo_url }}" alt="{{ label|trans }}"></p>
     {%- endif -%}
-    {{- block('form_widget_compound') -}}
+    {%- for child in form -%}
+        {{- form_row(child) -}}
+    {%- endfor -%}
 {%- endblock -%}

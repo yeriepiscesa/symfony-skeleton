@@ -13,6 +13,16 @@ final class CompanyEntityCrudControllerTest extends UserReferenceCrudControllerT
         return CompanyEntityCrudController::class;
     }
 
+    public function testNewFormKeepsEasyAdminStyling(): void
+    {
+        $this->client->loginUser($this->createUser(superadmin: true));
+        $this->client->request('GET', $this->generateNewFormUrl());
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('#CompanyEntity_code.form-control');
+        self::assertSelectorExists('#CompanyEntity_name.form-control');
+        self::assertSelectorExists('.form-group #CompanyEntity_code');
+    }
+
     public function testOnlyCodeAndNameAreSearchable(): void
     {
         $this->client->loginUser($this->createUser(superadmin: true));
