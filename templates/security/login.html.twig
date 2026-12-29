@@ -11,6 +11,13 @@
     {{ parent() }}
     {% include 'includes/easyadmin_theme_variables.html.twig' with {theme: dashboard_theme} only %}
     <link rel="stylesheet" href="{{ asset(admin_stylesheet) }}">
+    {% guard function csp_nonce %}
+    <style nonce="{{ csp_nonce('style') }}">
+    {% else %}
+    <style>
+    {% endguard %}
+        :root { --ea-primary: {{ accent_color }}; --admin-accent: {{ accent_color }}; }
+    </style>
 {% endblock %}
 
 {% block head_favicon %}
@@ -22,12 +29,112 @@
 {% endblock %}
 
 {% block page_title %}{{ settings.application_name }}{% endblock %}
-{% block header_logo %}<div class="logo">{{ include('_brand.html.twig') }}</div>{% endblock %}
 
-{% block login_form_footer %}
-    <nav class="text-center mt-3" aria-label="{{ 'Language'|trans }}">
-        <a href="{{ path('app_login', {_locale: 'en'}) }}" lang="en">English</a>
-        <span aria-hidden="true"> | </span>
-        <a href="{{ path('app_login', {_locale: 'id'}) }}" lang="id">Bahasa Indonesia</a>
-    </nav>
+{% block wrapper_wrapper %}
+    {% set _username_label = username_label is defined ? username_label|trans : 'login_page.username'|trans({}, 'EasyAdminBundle') %}
+    {% set _password_label = password_label is defined ? password_label|trans : 'login_page.password'|trans({}, 'EasyAdminBundle') %}
+    {% set _remember_me_label = remember_me_label is defined ? remember_me_label|trans : 'login_page.remember_me'|trans({}, 'EasyAdminBundle') %}
+    {% set _sign_in_label = sign_in_label is defined ? sign_in_label|trans : 'login_page.sign_in'|trans({}, 'EasyAdminBundle') %}
+    {% set current_locale = app.request.locale %}
+
+    {{ include('@EasyAdmin/flash_messages.html.twig') }}
+
+    <div class="auth-shell" data-show-password="{{ 'Show'|trans }}" data-hide-password="{{ 'Hide'|trans }}">
+        <aside class="auth-aside{% if settings.login_image %} has-cover{% endif %}">
+            {% if settings.login_image %}
+                <img class="auth-cover" src="{{ asset('uploads/logos/' ~ settings.login_image) }}" alt="">
+                <div class="auth-cover-overlay" aria-hidden="true"></div>
+            {% endif %}
+            <div class="auth-brand">
+                {% if settings.logo %}
+                    <img src="{{ asset('uploads/logos/' ~ settings.logo) }}" alt="" class="auth-brand-logo">
+                {% else %}
+                    <span class="auth-brand-mark" aria-hidden="true">{{ settings.application_name|slice(0, 1)|upper }}</span>
+                {% endif %}
+                <span class="auth-brand-name">{{ settings.application_name }}</span>
+            </div>
+            {% if settings.copyright %}
+                <p class="auth-copyright">{{ settings.copyright }}</p>
+            {% endif %}
+        </aside>
+
+        <main class="auth-main">
+            <div class="auth-main-top">
+                <nav class="auth-language" aria-label="{{ 'Language'|trans }}">
+                    <a href="{{ path('app_login', {_locale: 'en'}) }}" lang="en"{% if current_locale == 'en' %} class="is-active" aria-current="true"{% endif %}>English</a>
+                    <a href="{{ path('app_login', {_locale: 'id'}) }}" lang="id"{% if current_locale == 'id' %} class="is-active" aria-current="true"{% endif %}>Bahasa Indonesia</a>
+                </nav>
+            </div>
+
+            <div class="auth-card">
+                <h1>{{ 'Sign in'|trans }}</h1>
+                <p class="auth-card-sub">{{ settings.application_name }}</p>
+
+                {% if error|default(false) %}
+                    <twig:ea:Alert variant="danger">
+                        {{ error.messageKey|trans(error.messageData, 'security') }}
+                    </twig:ea:Alert>
+                {% endif %}
+
+                {% block login_form_wrapper %}
+                <form method="post" action="{{ action|default('') }}">
+                    {% if csrf_token_intention|default(false) %}
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token(csrf_token_intention) }}">
+                    {% endif %}
+
+                    <input type="hidden" name="{{ target_path_parameter|default('_target_path') }}" value="{{ target_path|default('/') }}" />
+
+                    {% block login_form_credentials_wrapper %}
+                        <div class="form-group">
+                            <label class="form-control-label required" for="username">{{ _username_label }}</label>
+                            <div class="form-widget">
+                                <input type="text" id="username" name="{{ username_parameter|default('_username') }}" class="form-control" value="{{ last_username|default('') }}" required autofocus autocomplete="username">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-control-label required" for="password">{{ _password_label }}</label>
+                            <div class="form-widget">
+                                <input type="password" id="password" name="{{ password_parameter|default('_password') }}" class="form-control" required autocomplete="current-password">
+                            </div>
+                        </div>
+                    {% endblock login_form_credentials_wrapper %}
+
+                    {% if remember_me_enabled|default(false) %}
+                        <div class="form-group auth-remember">
+                            <input class="form-check-input" type="checkbox" id="remember_me" name="{{ remember_me_parameter|default('_remember_me') }}" {{ remember_me_checked|default(false) ? 'checked' }}>
+                            <label class="form-check-label" for="remember_me">
+                                {{ _remember_me_label }}
+                            </label>
+                        </div>
+                    {% endif %}
+
+                    <twig:ea:Button type="submit" color="primary" size="lg" isBlock endIcon="fas fa-arrow-right">{{ _sign_in_label }}</twig:ea:Button>
+                </form>
+
+                {% block login_form_footer %}{% endblock login_form_footer %}
+
+                {% guard function csp_nonce %}
+                    <script src="{{ asset('login.js', constant('EasyCorp\\Bundle\\EasyAdminBundle\\Asset\\AssetPackage::PACKAGE_NAME')) }}" nonce="{{ csp_nonce('script') }}"></script>
+                    <script nonce="{{ csp_nonce('script') }}">
+                {% else %}
+                    <script src="{{ asset('login.js', constant('EasyCorp\\Bundle\\EasyAdminBundle\\Asset\\AssetPackage::PACKAGE_NAME')) }}"></script>
+                    <script>
+                {% endguard %}
+                    document.body.dataset.showPassword = document.querySelector('.auth-shell').dataset.showPassword;
+                    document.body.dataset.hidePassword = document.querySelector('.auth-shell').dataset.hidePassword;
+                    document.body.classList.remove('ea-dark-scheme');
+                    document.body.classList.add('ea-light-scheme');
+                    document.body.style.colorScheme = 'light';
+                    document.body.setAttribute('data-bs-theme', 'light');
+                </script>
+                {% guard function csp_nonce %}
+                    <script src="{{ asset('js/password-toggle.js') }}" nonce="{{ csp_nonce('script') }}"></script>
+                {% else %}
+                    <script src="{{ asset('js/password-toggle.js') }}"></script>
+                {% endguard %}
+                {% endblock login_form_wrapper %}
+            </div>
+        </main>
+    </div>
 {% endblock %}

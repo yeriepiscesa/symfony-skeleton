@@ -16,6 +16,9 @@ final class ProfileControllerTest extends ControllerTestCase
     {
         $this->client->loginUser($this->createUser());
         $this->client->request('GET', '/admin/profile');
+        self::assertSelectorExists('#form_currentPassword');
+        self::assertSelectorExists('#form_newPassword_first');
+        self::assertSelectorExists('script[src$="/js/password-toggle.js"]');
         $this->client->submitForm('Save changes', [
             'form[fullName]' => 'Updated Reader',
             'form[currentPassword]' => bin2hex(random_bytes(16)),

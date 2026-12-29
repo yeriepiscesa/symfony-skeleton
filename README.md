@@ -73,7 +73,7 @@ Buka [/admin](http://127.0.0.1:8000/admin) dan masuk dengan username atau email.
 
 ## Tema EasyAdmin
 
-Dashboard dan login memakai `public/css/modern-admin.css`. Untuk kembali ke tampilan lama, ubah `app.admin_stylesheet` di `config/services.yaml` menjadi `css/admin.css`. Nilai ini berupa jalur relatif terhadap `public/`. Preset warna dan sudut di `DashboardController::configureDashboard()` hanya aktif untuk tema modern.
+Dashboard dan login memakai `public/css/admin.css`, dengan tampilan mengikuti Adminator. Warna aksen diatur melalui `DashboardController::ACCENT_COLOR` dan `LoginController::ACCENT_COLOR`. Nilai `app.admin_stylesheet` di `config/services.yaml` berupa jalur relatif terhadap `public/`.
 
 ## Application
 
@@ -92,13 +92,16 @@ Buka **Application → [Settings](http://127.0.0.1:8000/admin/settings)** untuk 
 | Pengaturan | Nilai awal | Penggunaan |
 | --- | --- | --- |
 | Application name | SIM | Nama di login dan dashboard, maksimal 80 karakter |
+| Copyright info | Kosong | Teks hak cipta di halaman masuk, maksimal 160 karakter |
 | Logo | Kosong | PNG, JPEG, atau WebP hingga 1 MB dan 2048 × 2048 piksel |
+| Favicon | Kosong | PNG, JPEG, WebP, SVG, atau ICO hingga 256 KB |
+| Login image | Kosong | PNG, JPEG, atau WebP hingga 4 MB dan 4096 × 4096 piksel, dipakai sebagai latar cover sisi kiri halaman masuk |
 | Time zone | Asia/Jakarta | Zona waktu tampilan, termasuk Last login |
 | Default number format | 1,234.56 | Pemisah ribuan dan desimal |
 | Default language | English | Bahasa awal jika pengguna belum memilih bahasa dalam sesi |
 | Date format | dd/MM/yyyy | Format tanggal di EasyAdmin dan Twig |
 
-Pengaturan disimpan sebagai pasangan `option_name` dan `option_value` di tabel `options`. Perubahan format tampilan tidak mengubah nilai di database. Kolom logo menyimpan nama file. Folder `public/uploads/logos/` harus dapat ditulis oleh proses PHP, diabaikan Git, dan perlu dicadangkan bersama database. Gunakan **Remove current logo** untuk menghapus logo.
+Pengaturan disimpan sebagai pasangan `option_name` dan `option_value` di tabel `options`. Perubahan format tampilan tidak mengubah nilai di database. Kolom logo, favicon, dan gambar login menyimpan nama file. Folder `public/uploads/logos/` harus dapat ditulis oleh proses PHP, diabaikan Git, dan perlu dicadangkan bersama database. Gunakan **Remove current logo**, **Remove current favicon**, atau **Remove current login image** untuk menghapus berkas terkait.
 
 ## User Management
 

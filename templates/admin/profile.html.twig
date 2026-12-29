@@ -18,3 +18,20 @@
         {{ form_end(form) }}
     </div>
 {% endblock %}
+
+{% block body_javascript %}
+    {{ parent() }}
+    {% guard function csp_nonce %}
+        <script nonce="{{ csp_nonce('script') }}">
+    {% else %}
+        <script>
+    {% endguard %}
+        document.body.dataset.showPassword = {{ 'Show'|trans|json_encode|raw }};
+        document.body.dataset.hidePassword = {{ 'Hide'|trans|json_encode|raw }};
+    </script>
+    {% guard function csp_nonce %}
+        <script src="{{ asset('js/password-toggle.js') }}" nonce="{{ csp_nonce('script') }}"></script>
+    {% else %}
+        <script src="{{ asset('js/password-toggle.js') }}"></script>
+    {% endguard %}
+{% endblock %}

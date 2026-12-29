@@ -9,6 +9,15 @@ final class LoginControllerTest extends ControllerTestCase
         $user = $this->createUser();
         $this->client->request('GET', '/login?_locale=id');
         self::assertSelectorTextContains('body', 'Nama pengguna atau email');
+        self::assertSelectorExists('.auth-shell');
+        self::assertSelectorExists('.auth-aside');
+        self::assertSelectorExists('.auth-language a.is-active[lang="id"]');
+        self::assertSelectorExists('#password');
+        self::assertSelectorExists('#remember_me');
+        self::assertSelectorExists('button[type="submit"]');
+        self::assertSelectorExists('script[src$="/js/password-toggle.js"]');
+        self::assertStringContainsString('#2563eb', (string) $this->client->getResponse()->getContent());
+        self::assertStringContainsString('fas fa-arrow-right', (string) $this->client->getResponse()->getContent());
         $page = $this->client->request('GET', '/login');
         self::assertSelectorTextContains('body', 'Nama pengguna atau email');
 

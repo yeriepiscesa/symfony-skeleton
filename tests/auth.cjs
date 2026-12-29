@@ -123,7 +123,7 @@ async function test() {
         await guest.goto('/login');
         assert.match(await guest.innerText('body'), /Nama pengguna atau email/);
         assert.equal(await guest.title(), appName);
-        assert.ok(await guest.locator('#header-logo img').evaluate(img => img.naturalWidth > 0));
+        assert.ok(await guest.locator('.auth-brand-logo').evaluate(img => img.naturalWidth > 0));
         await guest.close();
         await visit('/admin/user');
         assert.ok((await body()).includes(utcLogin));
