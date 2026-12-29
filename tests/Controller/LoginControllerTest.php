@@ -43,6 +43,7 @@ final class LoginControllerTest extends ControllerTestCase
         ]);
         $this->client->followRedirect();
         self::assertSelectorTextContains('body', 'Invalid credentials');
+        self::assertSelectorExists('.alert.alert-danger.alert-dismissible [data-bs-dismiss="alert"]');
         $this->client->request('GET', '/admin');
         self::assertResponseRedirects('http://localhost/login');
     }

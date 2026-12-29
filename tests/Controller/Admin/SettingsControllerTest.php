@@ -35,6 +35,7 @@ final class SettingsControllerTest extends ControllerTestCase
         ]);
         self::assertResponseRedirects('/admin/settings');
         $this->client->followRedirect();
+        self::assertSelectorExists('#flash-messages .alert.alert-dismissible [data-bs-dismiss="alert"]');
         self::assertSelectorTextContains('#saved-formats', '1.234,56');
         $this->client->request('GET', '/admin');
         self::assertSelectorTextSame('#header-logo', 'SIM & Co');

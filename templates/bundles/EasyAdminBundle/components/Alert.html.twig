@@ -1,0 +1,28 @@
+{% set alert_class = this.defaultCssClass() %}
+{% if 'alert-dismissible' not in alert_class %}
+    {% set alert_class = alert_class ~ ' alert-dismissible' %}
+{% endif %}
+<div {{- attributes.defaults({class: alert_class, role: this.defaultRole}) }}>
+    {% if this.icon %}
+        <twig:ea:Icon name="{{ this.icon }}" class="alert-icon" />
+    {% endif %}
+
+    {% set has_title_block = block('title') is defined and block('title') is not empty %}
+    {% set has_actions_block = block('actions') is defined and block('actions') is not empty %}
+
+    {% if this.title or has_title_block or has_actions_block %}
+        <div class="alert-content">
+            {% if this.title or has_title_block %}
+                <div class="alert-title">{{ has_title_block ? block('title') : this.title }}</div>
+            {% endif %}
+            <div class="alert-description">{## The message of the alert. ##}<twig:block name="content"></twig:block></div>
+            {% if has_actions_block %}
+                <div class="alert-actions">{{ block('actions') }}</div>
+            {% endif %}
+        </div>
+    {% else %}
+        {{ block('content') }}
+    {% endif %}
+
+    <twig:ea:Button type="button" variant="ghost" size="sm" icon="internal:xmark" class="btn-close" data-bs-dismiss="alert" aria-label="{{ 'action.close'|trans(domain: 'EasyAdminBundle') }}" />
+</div>
