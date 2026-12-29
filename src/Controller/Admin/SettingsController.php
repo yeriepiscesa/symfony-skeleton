@@ -31,6 +31,13 @@ final class SettingsController extends AbstractController
                 'label' => 'Application name',
                 'constraints' => [new Assert\NotBlank(), new Assert\Length(max: 80)],
             ])
+            ->add('copyright', TextType::class, [
+                'label' => 'Copyright info',
+                'required' => false,
+                'empty_data' => '',
+                'help' => 'Shown on the sign-in page. Leave blank to hide it.',
+                'constraints' => [new Assert\Length(max: 160)],
+            ])
             ->add('logo', FileType::class, [
                 'label' => 'Logo', 'required' => false, 'mapped' => false,
                 'help' => 'PNG, JPEG or WebP. Maximum 1 MB and 2048 × 2048 pixels.',
@@ -51,6 +58,16 @@ final class SettingsController extends AbstractController
             ])
             ->add('remove_favicon', CheckboxType::class, [
                 'label' => 'Remove current favicon', 'required' => false, 'mapped' => false,
+            ])
+            ->add('login_image', FileType::class, [
+                'label' => 'Login image', 'required' => false, 'mapped' => false,
+                'help' => 'PNG, JPEG or WebP. Maximum 4 MB and 4096 × 4096 pixels. Used as the background cover of the left side of the sign-in page.',
+                'attr' => ['accept' => 'image/png,image/jpeg,image/webp'],
+                'constraints' => [new Assert\Image(maxSize: '4M', maxWidth: 4096, maxHeight: 4096,
+                    mimeTypes: ['image/png', 'image/jpeg', 'image/webp'])],
+            ])
+            ->add('remove_login_image', CheckboxType::class, [
+                'label' => 'Remove current login image', 'required' => false, 'mapped' => false,
             ])
             ->add('timezone', TimezoneType::class, [
                 'label' => 'Time zone', 'constraints' => [new Assert\NotBlank(), new Assert\Timezone()],
@@ -74,14 +91,19 @@ final class SettingsController extends AbstractController
             $data = $form->getData();
             $logo = $form->get('logo')->getData();
             $favicon = $form->get('favicon')->getData();
+            $loginImage = $form->get('login_image')->getData();
             if (!is_array($data)
                 || (null !== $logo && !$logo instanceof UploadedFile)
-                || (null !== $favicon && !$favicon instanceof UploadedFile)) {
+                || (null !== $favicon && !$favicon instanceof UploadedFile)
+                || (null !== $loginImage && !$loginImage instanceof UploadedFile)) {
                 throw new \UnexpectedValueException('Invalid application settings form data.');
             }
 
             $submitted = [];
             foreach ($data as $key => $value) {
+                if ('copyright' === $key && null === $value) {
+                    $value = '';
+                }
                 if (!is_string($key) || !is_string($value)) {
                     throw new \UnexpectedValueException('Expected a string setting name and value.');
                 }
@@ -94,6 +116,8 @@ final class SettingsController extends AbstractController
                 true === $form->get('remove_logo')->getData(),
                 $favicon,
                 true === $form->get('remove_favicon')->getData(),
+                $loginImage,
+                true === $form->get('remove_login_image')->getData(),
             );
             $this->addFlash('success', 'Application settings saved.');
 
@@ -104,6 +128,7 @@ final class SettingsController extends AbstractController
             'form' => $form,
             'logo' => $values['logo'],
             'favicon' => $values['favicon'],
+            'login_image' => $values['login_image'],
         ]);
     }
 }

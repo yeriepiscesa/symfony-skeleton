@@ -35,14 +35,23 @@ You cannot revoke your own superadmin access.: Anda tidak dapat mencabut akses s
 Active roles: Peran aktif
 Application Settings: Pengaturan Aplikasi
 Application name: Nama aplikasi
+Copyright info: Info hak cipta
+Shown on the sign-in page. Leave blank to hide it.: Ditampilkan di halaman masuk. Kosongkan untuk menyembunyikannya.
+Show: Tampilkan
+Hide: Sembunyikan
 Logo: Logo
 Current logo: Logo saat ini
 Remove current logo: Hapus logo saat ini
 Favicon: Favicon
 Current favicon: Favicon saat ini
 Remove current favicon: Hapus favicon saat ini
+Login image: Gambar login
+Current login image: Gambar login saat ini
+Remove current login image: Hapus gambar login saat ini
 PNG, JPEG or WebP. Maximum 1 MB and 2048 × 2048 pixels.: PNG, JPEG, atau WebP. Maksimal 1 MB dan 2048 × 2048 piksel.
 PNG, JPEG, WebP, SVG or ICO. Maximum 256 KB.: PNG, JPEG, WebP, SVG, atau ICO. Maksimal 256 KB.
+PNG, JPEG or WebP. Maximum 4 MB and 4096 × 4096 pixels. Used as the background cover of the left side of the sign-in page.: PNG, JPEG, atau WebP. Maksimal 4 MB dan 4096 × 4096 piksel. Dipakai sebagai latar cover sisi kiri halaman masuk.
+Sign in: Masuk
 Time zone: Zona waktu
 Default number format: Format angka bawaan
 Default language: Bahasa bawaan

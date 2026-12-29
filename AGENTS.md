@@ -40,7 +40,7 @@ section of this file, outside this block.
 - Gunakan `UserReference` dan `UserReferenceCrudController` untuk memahami pola kode unik dan nama pada entitas, grup, dan role. `UserCrudController` mengatur akun dan penugasan.
 - Gunakan bahasa sesi bila tersedia, lalu bahasa bawaan dari Application Settings. Bahasa awal instalasi adalah Inggris. Pilihan yang didukung ialah en dan id. Gunakan label Inggris sebagai kunci pesan. Tambahkan terjemahan ke `translations/messages.id.yaml` dan pesan validasi ke `translations/validators.id.yaml`. Uji kedua bahasa.
 - Setelah upgrade EasyAdmin, jalankan `php bin/console easyadmin:ai:update` lalu `php bin/console easyadmin:ai:update --check`. Simpan aturan proyek di luar blok yang dikelola installer.
-- Gunakan `ApplicationSettings::values()` untuk membaca tujuh opsi aplikasi yang diizinkan. Sesuaikan format tampilan pada `DashboardController::configureCrud()` dan `LocaleListener` tanpa mengubah zona waktu penyimpanan. Render nama dan logo dengan `templates/_brand.html.twig` agar nama dari database di-escape sebelum dikirim ke EasyAdmin.
+- Gunakan `ApplicationSettings::values()` untuk membaca opsi aplikasi yang diizinkan, termasuk gambar halaman login. Sesuaikan format tampilan pada `DashboardController::configureCrud()` dan `LocaleListener` tanpa mengubah zona waktu penyimpanan. Render nama dan logo dengan `templates/_brand.html.twig` agar nama dari database di-escape sebelum dikirim ke EasyAdmin.
 
 ## Akun dan otorisasi
 

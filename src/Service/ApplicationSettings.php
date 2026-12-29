@@ -22,10 +22,17 @@ final class ApplicationSettings implements ResetInterface
         'application_name' => 'SIM',
         'logo' => '',
         'favicon' => '',
+        'login_image' => '',
+        'copyright' => '',
         'timezone' => 'Asia/Jakarta',
         'number_format' => '1,234.56',
         'default_language' => 'en',
         'date_format' => 'dd/MM/yyyy',
+    ];
+    private const IMAGE_MIME_TYPES = [
+        'image/png' => 'png',
+        'image/jpeg' => 'jpg',
+        'image/webp' => 'webp',
     ];
 
     /** @var array<string, Option>|null */
@@ -62,21 +69,18 @@ final class ApplicationSettings implements ResetInterface
         bool $removeLogo,
         ?UploadedFile $faviconUpload = null,
         bool $removeFavicon = false,
+        ?UploadedFile $loginImageUpload = null,
+        bool $removeLoginImage = false,
     ): void {
         $current = $this->values();
-        $values['logo'] = $this->storeUploadedFile($current['logo'], $logoUpload, $removeLogo, [
-            'image/png' => 'png',
-            'image/jpeg' => 'jpg',
-            'image/webp' => 'webp',
-        ]);
+        $values['logo'] = $this->storeUploadedFile($current['logo'], $logoUpload, $removeLogo, self::IMAGE_MIME_TYPES);
         $values['favicon'] = $this->storeUploadedFile($current['favicon'], $faviconUpload, $removeFavicon, [
-            'image/png' => 'png',
-            'image/jpeg' => 'jpg',
-            'image/webp' => 'webp',
+            ...self::IMAGE_MIME_TYPES,
             'image/svg+xml' => 'svg',
             'image/x-icon' => 'ico',
             'image/vnd.microsoft.icon' => 'ico',
         ]);
+        $values['login_image'] = $this->storeUploadedFile($current['login_image'], $loginImageUpload, $removeLoginImage, self::IMAGE_MIME_TYPES);
 
         try {
             foreach (array_intersect_key($values, self::DEFAULTS) as $name => $value) {
@@ -86,7 +90,7 @@ final class ApplicationSettings implements ResetInterface
             }
             $this->em->flush();
         } catch (\Throwable $error) {
-            foreach (['logo' => $logoUpload, 'favicon' => $faviconUpload] as $field => $upload) {
+            foreach (['logo' => $logoUpload, 'favicon' => $faviconUpload, 'login_image' => $loginImageUpload] as $field => $upload) {
                 if ($upload && $values[$field] !== $current[$field]) {
                     $this->files->remove($this->logoDirectory.'/'.$values[$field]);
                 }
@@ -94,7 +98,7 @@ final class ApplicationSettings implements ResetInterface
             throw $error;
         }
 
-        foreach (['logo' => $current['logo'], 'favicon' => $current['favicon']] as $field => $oldFile) {
+        foreach (['logo' => $current['logo'], 'favicon' => $current['favicon'], 'login_image' => $current['login_image']] as $field => $oldFile) {
             if ($oldFile !== $values[$field]) {
                 $this->removeStoredFile($oldFile);
             }
