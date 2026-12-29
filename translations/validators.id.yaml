@@ -1,0 +1,13 @@
+Passwords do not match.: Konfirmasi kata sandi tidak cocok.
+Use at most 72 bytes.: Gunakan maksimal 72 bita.
+Select both an entity and a group.: Pilih entitas dan grup.
+This membership is already assigned.: Kombinasi entitas, grup, dan peran ini sudah terdaftar.
+Only one membership per entity may be primary.: Setiap entitas hanya boleh memiliki satu keanggotaan utama.
+A primary membership must be active.: Keanggotaan utama harus aktif.
+This NPWP is already in use.: NPWP ini sudah digunakan.
+Invalid region.: Wilayah tidak valid.
+This field is required.: Bidang ini wajib diisi.
+Upload and removal cannot be combined.: Unggah dan hapus tidak dapat dilakukan bersamaan.
+Please enter an integer.: Masukkan bilangan bulat.
+Enter an NPWP.: Masukkan NPWP.
+Invalid NPWP.: NPWP tidak valid.

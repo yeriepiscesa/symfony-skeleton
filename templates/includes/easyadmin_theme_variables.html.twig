@@ -1,0 +1,31 @@
+{# @var theme \EasyCorp\Bundle\EasyAdminBundle\Dto\ThemeDto #}
+{% if theme is not null and theme.hasCssVariables %}
+    {%- set themeCssVariables = theme.cssVariables %}
+    {%- guard function csp_nonce %}
+<style nonce="{{ csp_nonce('style') }}">
+{% else %}
+<style>
+{% endguard %}
+{% if themeCssVariables.common is not empty %}
+:root, .ea-dark-scheme {
+{% for name, value in themeCssVariables.common %}
+    {{ name }}: {{ value|raw }};
+{% endfor %}
+}
+{% endif %}
+{% if themeCssVariables.light is not empty %}
+:root {
+{% for name, value in themeCssVariables.light %}
+    {{ name }}: {{ value|raw }};
+{% endfor %}
+}
+{% endif %}
+{% if themeCssVariables.dark is not empty %}
+.ea-dark-scheme {
+{% for name, value in themeCssVariables.dark %}
+    {{ name }}: {{ value|raw }};
+{% endfor %}
+}
+{% endif %}
+</style>
+{% endif %}

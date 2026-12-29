@@ -1,0 +1,127 @@
+/* The standalone login page doesn't receive the dashboard's Theme. */
+:root:has(.page-login) {
+    color-scheme: light;
+    --ea-primary: #00766b;
+    --page-login-bg: #edf4f5;
+    --sidebar-logo-color: var(--sidebar-bg);
+    --brand-accent: var(--ea-primary);
+    --link-color: var(--ea-primary);
+}
+
+:root, .ea-dark-scheme {
+    --ea-control-height: 2.25rem;
+    --ea-control-height-lg: 2.5rem;
+    --button-padding-x-md: var(--ea-sp-7);
+    --form-input-border-color: light-dark(#8395aa, #667c95);
+    --form-input-placeholder-color: light-dark(var(--gray-600), var(--gray-400));
+    --form-input-focus-border-color: var(--ea-primary);
+    --form-focus-ring-color: var(--ea-primary-ring);
+
+    --sidebar-bg: #112639;
+    --sidebar-border-color: #344e62;
+    --sidebar-logo-color: #fff;
+    --sidebar-menu-color: #e3ecf5;
+    --sidebar-menu-submenu-color: #bdccda;
+    --sidebar-menu-icon-color: #99b2c7;
+    --sidebar-menu-header-color: #99b2c7;
+    --sidebar-menu-hover-color: #fff;
+    --sidebar-item-hover-bg: #203c52;
+    --sidebar-item-icon-tile-hover-bg: var(--sidebar-item-hover-bg);
+    --sidebar-menu-active-item-bg: #174449;
+    --sidebar-menu-active-item-color: #80f2db;
+    --brand-accent: var(--sidebar-menu-active-item-color);
+    --sidebar-padding-left: var(--ea-sp-7);
+    --sidebar-padding-right: var(--ea-sp-7);
+    --sidebar-menu-items-padding-left: var(--ea-sp-7);
+    --main-content-gap: 0px;
+
+    --table-thead-color: light-dark(var(--gray-600), var(--gray-300));
+    --responsive-table-label-color: var(--table-thead-color);
+    --table-thead-sorted-color: var(--ea-primary-on-surface);
+    --table-hover-cell-bg: var(--ea-primary-subtle);
+    --table-selected-cell-bg: var(--ea-primary-soft);
+    --user-avatar-icon-bg: var(--ea-primary-soft);
+    --user-avatar-icon-color: var(--ea-primary-on-surface);
+}
+
+.form-check-input[type="checkbox"] {
+    border-radius: 0;
+}
+
+.ea-sidebar {
+    --dropdown-bg: var(--sidebar-bg);
+    --dropdown-border-color: var(--sidebar-border-color);
+}
+
+.ea-sidebar-logo a,
+.login-wrapper .logo {
+    font-size: var(--font-size-xxl);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--heading-letter-spacing);
+}
+
+:is(.logo-custom, .login-wrapper .logo):not(:has(img))::before {
+    content: "";
+    display: inline-block;
+    inline-size: var(--ea-sp-12);
+    block-size: var(--ea-sp-10);
+    margin-inline: var(--ea-sp-1) var(--ea-sp-6);
+    vertical-align: -0.05em;
+    transform: skewX(-20deg);
+    background: repeating-linear-gradient(90deg, var(--brand-accent) 0 24%, transparent 24% 38%);
+}
+
+.ea-sidebar-width-normal .ea-sidebar-item-link {
+    padding-block: var(--ea-sp-5);
+}
+
+.ea-sidebar-width-normal .ea-sidebar-item.is-active:not(.is-expanded) {
+    box-shadow: inset var(--ea-sp-2) 0 var(--sidebar-menu-active-item-color);
+}
+
+@media (min-width: 992px) {
+    .main-content {
+        border: 0;
+    }
+
+    .content-top {
+        border-block-end: var(--border-width) solid var(--content-top-border-color);
+        padding-inline: var(--lg-content-padding-left) var(--lg-content-padding-right);
+    }
+}
+
+.content-search .form-widget {
+    background: var(--content-search-bg);
+}
+
+.datagrid thead th {
+    background: var(--content-search-bg);
+}
+
+.datagrid thead :is(a, span:not(.icon)) {
+    font-weight: var(--font-weight-semibold);
+    padding-block: var(--ea-sp-6);
+}
+
+.dashboard-heading {
+    margin-block-start: var(--ea-sp-16);
+    padding: var(--ea-sp-24) var(--ea-sp-12);
+    border-inline-start: var(--ea-sp-2) solid var(--ea-primary);
+    background: linear-gradient(110deg, var(--ea-primary-subtle) 70%, var(--ea-primary-soft) 70% 82%,
+        var(--ea-primary-muted) 82% 94%, var(--ea-primary) 94%);
+}
+
+.login-wrapper .form-check-input:not(:checked) {
+    border-color: var(--form-input-border-color);
+}
+
+.login-wrapper .content {
+    border-block-start: var(--ea-sp-2) solid var(--ea-primary);
+}
+
+@media (min-width: 576px) {
+    .page-login {
+        background-image: radial-gradient(#cddfe1 1px, transparent 1px);
+        background-size: var(--ea-sp-10) var(--ea-sp-10);
+    }
+}

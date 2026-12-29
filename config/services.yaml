@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../vendor/symfony/dependency-injection/Loader/schema/services.schema.json
+
+# This file is the entry point to configure your own services.
+# Files in the packages/ subdirectory configure your dependencies.
+# See also https://symfony.com/doc/current/service_container/import.html
+
+# Put parameters here that don't need to change on each machine where the app is deployed
+# https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
+parameters:
+    app.admin_stylesheet: 'css/admin.css'
+
+services:
+    # default configuration for services in *this* file
+    _defaults:
+        autowire: true      # Automatically injects dependencies in your services.
+        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+
+    # makes classes in src/ available to be used as services
+    # this creates a service per class whose id is the fully-qualified class name
+    App\:
+        resource: '../src/'
+
+    # add more service definitions when explicit configuration is needed
+    # please note that last definitions always *replace* previous ones
+
+    ProfileBuilder\ValueMerger: ~
+
+    ProfileBuilder\RegionCatalog: '@App\Region\LocalRegionCatalog'
+
+    ProfileBuilder\DefinitionReader:
+        arguments:
+            $ownerAccessByTarget: !php/const App\Entity\ProfileTarget::OWNER_ACCESS
+
+    ProfileBuilder\Form\ProfileType:
+        tags: ['form.type']
+
+    ProfileBuilder\Form\RegionType:
+        arguments:
+            $regions: '@ProfileBuilder\RegionCatalog'
+        tags: ['form.type']
+
+    ProfileBuilder\Form\ImageType:
+        tags: ['form.type']
+
+    ProfileBuilder\Form\ProfileForms:
+        arguments:
+            $factory: '@form.factory'
+
+when@test:
+    services:
+        test.profile_values:
+            alias: App\Service\ProfileValues
+            public: true
+        test.profile_definition_reader:
+            alias: ProfileBuilder\DefinitionReader
+            public: true
+        test.profile_form_factory:
+            alias: App\Service\ProfileFormFactory
+            public: true

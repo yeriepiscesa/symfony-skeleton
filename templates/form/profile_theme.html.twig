@@ -1,0 +1,90 @@
+{% use 'form_div_layout.html.twig' %}
+
+{%- block profile_row -%}
+    {%- if form.parent -%}
+        {{- form_errors(form.parent) -}}
+    {%- endif -%}
+    {{- form_errors(form) -}}
+    {{- block('form_row') -}}
+{%- endblock -%}
+
+{%- block profile_region_widget -%}
+    <div class="profile-region-block">
+        <div class="profile-region" data-region-search="{{ region_search_url }}">
+            {{- block('form_widget_compound') -}}
+            <p>
+                <label>
+                    {{ 'Search city'|trans }}
+                    <input type="search" class="form-control profile-region-city-query" maxlength="80" {% if region_search_url is empty %}disabled{% endif %}>
+                </label>
+            </p>
+        </div>
+        <p class="profile-region-credit">
+            {{ region_credit }}
+            · <a href="{{ region_repository }}">Countries States Cities Database</a>
+            · <a href="{{ region_license }}">{{ region_license_name }}</a>
+        </p>
+        <script>
+            (function () {
+                const block = document.currentScript.parentElement;
+                const root = block ? block.querySelector('.profile-region') : null;
+                if (!root || root.dataset.regionReady) {
+                    return;
+                }
+                root.dataset.regionReady = '1';
+                const url = root.dataset.regionSearch;
+                const country = root.querySelector('[name$="[country_code]"]');
+                const state = root.querySelector('[name$="[state_id]"]');
+                const city = root.querySelector('[name$="[city_id]"]');
+                const query = root.querySelector('.profile-region-city-query');
+                if (!url || !country || !state || !city || !query) {
+                    return;
+                }
+                const fill = (select, items, keep) => {
+                    const current = keep ? select.value : '';
+                    select.innerHTML = '';
+                    const blank = document.createElement('option');
+                    blank.value = '';
+                    blank.textContent = select.dataset.placeholder || '';
+                    select.appendChild(blank);
+                    items.forEach((item) => {
+                        const option = document.createElement('option');
+                        option.value = String(item.value);
+                        option.textContent = item.label;
+                        select.appendChild(option);
+                    });
+                    if (current && [...select.options].some((option) => option.value === current)) {
+                        select.value = current;
+                    }
+                };
+                const load = async (params) => {
+                    const response = await fetch(url + '?' + new URLSearchParams(params), {headers: {'Accept': 'application/json'}});
+                    if (!response.ok) {
+                        return [];
+                    }
+                    const payload = await response.json();
+                    return Array.isArray(payload.items) ? payload.items : [];
+                };
+                country.addEventListener('change', async () => {
+                    fill(state, country.value ? await load({country: country.value}) : [], false);
+                    fill(city, [], false);
+                });
+                state.addEventListener('change', () => fill(city, [], false));
+                query.addEventListener('change', async () => {
+                    if (!country.value) {
+                        return;
+                    }
+                    const params = {country: country.value, q: query.value, state: state.value || ''};
+                    fill(city, await load(params), true);
+                });
+            })();
+        </script>
+    </div>
+{%- endblock -%}
+
+{%- block profile_image_widget -%}
+    {%- if photo_url -%}
+        <p><img src="{{ photo_url }}" alt="{{ label|trans }}"></p>
+    {%- endif -%}
+    {{- block('form_widget_compound') -}}
+{%- endblock -%}

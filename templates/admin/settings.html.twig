@@ -1,0 +1,28 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+{% form_theme form with ['@EasyAdmin/crud/form_theme.html.twig'] only %}
+
+{% block content_title %}{{ 'Application Settings'|trans }}{% endblock %}
+{% block main %}
+    {{ form_start(form, {attr: {class: 'col-12 col-xl-9'}}) }}
+        {{ form_errors(form) }}
+        {{ form_row(form.application_name) }}
+        {% if logo %}
+            <img src="{{ asset('uploads/logos/' ~ logo) }}" alt="{{ 'Current logo'|trans }}" class="mb-2" style="max-width: 160px; max-height: 64px">
+        {% endif %}
+        {{ form_row(form.logo) }}
+        {% if logo %}{{ form_row(form.remove_logo) }}{% else %}{% do form.remove_logo.setRendered() %}{% endif %}
+        {% if favicon %}
+            <img src="{{ asset('uploads/logos/' ~ favicon) }}" alt="{{ 'Current favicon'|trans }}" class="mb-2 d-block" style="max-width: 32px; max-height: 32px">
+        {% endif %}
+        {{ form_row(form.favicon) }}
+        {% if favicon %}{{ form_row(form.remove_favicon) }}{% else %}{% do form.remove_favicon.setRendered() %}{% endif %}
+        <div class="row">
+            <div class="col-md-6">{{ form_row(form.default_language) }}</div>
+            <div class="col-md-6">{{ form_row(form.timezone) }}</div>
+            <div class="col-md-6">{{ form_row(form.number_format) }}</div>
+            <div class="col-md-6">{{ form_row(form.date_format) }}</div>
+        </div>
+        <p class="text-muted" id="saved-formats">{{ 'Current display'|trans }} · {{ 'now'|date }} · {{ 1234.56|number_format }}</p>
+        <twig:ea:Button type="submit" color="primary">{{ 'Save changes'|trans }}</twig:ea:Button>
+    {{ form_end(form) }}
+{% endblock %}

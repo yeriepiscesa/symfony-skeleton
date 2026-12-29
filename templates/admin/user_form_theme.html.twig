@@ -1,0 +1,51 @@
+{% block _User_memberships_widget %}
+    {% set entry = prototype ?? form|first %}
+    <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0" aria-label="{{ label|trans(label_translation_parameters, translation_domain) }}">
+            <thead>
+                <tr>
+                    {% for field in entry.children|default([]) %}
+                        <th scope="col" class="{{ field.vars.name in ['entity', 'group', 'role'] ? 'w-25' : 'text-center' }}">
+                            {{ field.vars.label|trans(field.vars.label_translation_parameters, field.vars.translation_domain) }}
+                        </th>
+                    {% endfor %}
+                    <th scope="col">
+                        <span class="visually-hidden">{{ 'action.remove_item'|trans({}, 'EasyAdminBundle') }}</span>
+                    </th>
+                </tr>
+            </thead>
+            <tbody id="{{ id }}" class="ea-form-collection-items">
+                {{ block('form_rows') }}
+            </tbody>
+        </table>
+    </div>
+    {% if allow_add and not disabled %}
+        <button type="button" class="btn btn-link field-collection-add-button mt-2">
+            <twig:ea:Icon name="internal:plus" class="pr-1" />
+            {{ 'action.add_new_item'|trans({}, 'EasyAdminBundle') }}
+        </button>
+    {% endif %}
+{% endblock %}
+
+{% block _User_memberships_entry_row %}
+    <tr class="field-collection-item d-table-row">
+        {% for field in form %}
+            {% set fieldLabel = field.vars.label|trans(field.vars.label_translation_parameters, field.vars.translation_domain) %}
+            <td class="{{ field.vars.name in ['primary', 'active'] ? 'text-center' }}">
+                {{ form_widget(field, {label: false, attr: {'aria-label': fieldLabel}}) }}
+                {{ form_errors(field) }}
+                {% if loop.first %}
+                    {{ form_errors(form) }}
+                {% endif %}
+            </td>
+        {% endfor %}
+        <td>
+            {% if not disabled and (form_parent(form).vars.allow_delete or ea_is_unsaved_entry|default(false)) %}
+                <button type="button" class="btn btn-link btn-link-danger field-collection-delete-button"
+                        aria-label="{{ 'action.remove_item'|trans({}, 'EasyAdminBundle') }}">
+                    <twig:ea:Icon name="internal:delete" />
+                </button>
+            {% endif %}
+        </td>
+    </tr>
+{% endblock %}

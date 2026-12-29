@@ -1,0 +1,14 @@
+{% extends '@EasyAdmin/crud/index.html.twig' %}
+
+{% block main %}
+    {% if npwp_search_form is defined %}
+        {% form_theme npwp_search_form with ['@EasyAdmin/crud/form_theme.html.twig'] only %}
+        <div class="mb-3">
+            {{ form_start(npwp_search_form, {action: path('admin_company_entity_npwp_search')}) }}
+                {{ form_row(npwp_search_form.npwp) }}
+                <twig:ea:Button type="submit" color="primary">{{ 'Search NPWP'|trans }}</twig:ea:Button>
+            {{ form_end(npwp_search_form) }}
+        </div>
+    {% endif %}
+    {{ parent() }}
+{% endblock %}

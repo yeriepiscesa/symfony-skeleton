@@ -1,0 +1,79 @@
+Application Dashboard: Dasbor Aplikasi
+Username or email: Nama pengguna atau email
+Username: Nama pengguna
+Email: Email
+Language: Bahasa
+User: Pengguna
+Users: Pengguna
+Full name: Nama lengkap
+Active: Aktif
+Last login: Login terakhir
+My profile: Profil saya
+Current password: Kata sandi saat ini
+Change password: Ubah kata sandi
+New password: Kata sandi baru
+Confirm new password: Konfirmasi kata sandi baru
+Save changes: Simpan perubahan
+Profile updated.: Profil berhasil diperbarui.
+Leave blank to keep the current password.: Kosongkan jika tidak ingin mengubah kata sandi.
+Use at least 12 characters.: Gunakan minimal 12 karakter.
+User Management: Manajemen Pengguna
+Application: Aplikasi
+Entity: Entitas
+Settings: Pengaturan
+Company Entity: Entitas Perusahaan
+Company Entities: Entitas Perusahaan
+User Group: Grup Pengguna
+User Groups: Grup Pengguna
+User Role: Peran Pengguna
+User Roles: Peran Pengguna
+Code: Kode
+Name: Nama
+Level: Tingkat
+Superadmin: Superadmin
+You cannot revoke your own superadmin access.: Anda tidak dapat mencabut akses superadmin Anda sendiri.
+Active roles: Peran aktif
+Application Settings: Pengaturan Aplikasi
+Application name: Nama aplikasi
+Logo: Logo
+Current logo: Logo saat ini
+Remove current logo: Hapus logo saat ini
+Favicon: Favicon
+Current favicon: Favicon saat ini
+Remove current favicon: Hapus favicon saat ini
+PNG, JPEG or WebP. Maximum 1 MB and 2048 × 2048 pixels.: PNG, JPEG, atau WebP. Maksimal 1 MB dan 2048 × 2048 piksel.
+PNG, JPEG, WebP, SVG or ICO. Maximum 256 KB.: PNG, JPEG, WebP, SVG, atau ICO. Maksimal 256 KB.
+Time zone: Zona waktu
+Default number format: Format angka bawaan
+Default language: Bahasa bawaan
+Applies until a user selects a language for their session.: Berlaku sampai pengguna memilih bahasa untuk sesinya.
+Date format: Format tanggal
+Current display: Tampilan saat ini
+Application settings saved.: Pengaturan aplikasi berhasil disimpan.
+Item: Item
+Items: Item
+'%entity% created.': '%entity% berhasil dibuat.'
+'%entity% updated.': '%entity% berhasil diperbarui.'
+'%entity% deleted.': '%entity% berhasil dihapus.'
+'%count% %entity% deleted.': '%count% %entity% berhasil dihapus.'
+User Data: Data Pengguna
+Memberships: Keanggotaan
+Select an option: Pilih salah satu
+Priority: Prioritas
+Primary: Utama
+Choose up to one active primary per entity. Lower priority numbers come first within each entity.: Pilih maksimal satu keanggotaan aktif sebagai utama per entitas. Dalam tiap entitas, angka prioritas lebih kecil didahulukan.
+Country: Negara
+Administrative region: Wilayah administratif
+City: Kota
+Yes: Ya
+No: Tidak
+Remove current photo: Hapus foto saat ini
+JPEG, PNG or WebP. Maximum 1 MB and 2048 × 2048 pixels.: JPEG, PNG, atau WebP. Maksimal 1 MB dan 2048 × 2048 piksel.
+Profile: Profil
+This field cannot be changed.: Bidang ini tidak dapat diubah.
+NPWP: NPWP
+Search NPWP: Cari NPWP
+Search city: Cari kota
+Enter an NPWP.: Masukkan NPWP.
+Invalid NPWP.: NPWP tidak valid.
+No matching entity.: Tidak ada entitas yang cocok.

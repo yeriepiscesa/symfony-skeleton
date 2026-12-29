@@ -1,0 +1,20 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+{% form_theme form with ['@EasyAdmin/crud/form_theme.html.twig', 'form/profile_theme.html.twig'] only %}
+
+{% block content_title %}{{ 'My profile'|trans }}{% endblock %}
+{% block main %}
+    <div class="col-12 col-lg-6">
+        <p>{{ 'Username'|trans }} <strong>{{ app.user.username }}</strong></p>
+        {{ form_start(form) }}
+            {{ form_errors(form) }}
+            {{ form_row(form.fullName) }}
+            {{ form_row(form.email) }}
+            {% if form.profile is defined %}
+                {{ form_row(form.profile) }}
+            {% endif %}
+            {{ form_row(form.currentPassword) }}
+            {{ form_row(form.newPassword) }}
+            <twig:ea:Button type="submit" color="primary">{{ 'Save changes'|trans }}</twig:ea:Button>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

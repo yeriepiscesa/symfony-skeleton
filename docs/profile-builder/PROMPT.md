@@ -1,0 +1,33 @@
+# Prompt Profile Builder
+
+**PB-04 · Eksekusi · Siap dijalankan** · [Rencana](PLAN.md) · [Tracker dan progres](TRACKER.md) · [Bukti](EVIDENCE.md)
+
+## Prompt siap salin
+
+```text
+Baca AGENTS.md di akar proyek terlebih dahulu. Ikuti panduan turunan dan skills/prompt-writer/SKILL.md. Sebelum mengubah EasyAdmin atau tesnya, baca .agents/skills/easyadmin/SKILL.md.
+Di docs/profile-builder/ baca PLAN.md, TRACKER.md, PROMPT.md, EVIDENCE.md dan evidence/PB-{00,01,03,08,09,10,12,13}.md. Cocokkan status, bukti dan berkas aktual. Jika PB-04 sudah selesai, langsung susun handoff terbaru.
+
+Eksekusi — PB-04 — Siap dijalankan
+PB-02 dan PB-10 selesai. Saat mulai, tandai PB-04 sedang berjalan di TRACKER.md dan PROMPT.md tanpa mencentangnya. Saat mulai, setelah hasil penting dan ketika terhambat, perbarui bukti, status kedua berkas dan blok “Prompt siap salin” dengan hasil serta sisa pekerjaan.
+
+Target: buat ekspor deterministik dan perbandingan definisi di komponen. Pastikan file hanya berisi definisi dan tetap identik saat diekspor ulang, termasuk field wilayah, image dan NPWP tanpa referensi berkas atau nilai pribadi. Ikuti PLAN.md §6, D4 dan V4.
+
+Pertahankan kontrak PB-03: DI ProfileValues, definitions/get/set, izin aktor dan pemilik termasuk Superadmin pada akun sendiri, login penuh, kata sandi saat menulis profil sendiri, validasi dan penggabungan parsial, foto privat serta pembersihan sesuai commit atau rollback. Pemanggil mengendalikan transaksi dan flush. Pertahankan kontrak PB-08: tipe form komponen, FileType non-mapped, rute /profiles untuk pencarian wilayah dan baca foto, CSRF, kredit katalog, serta pemeriksaan login penuh, target, record, field aktif dan hak baca. Pertahankan kontrak PB-09: form Users dan Application → Entity, pencarian NPWP POST ber-CSRF setelah normalisasi, tolak kueri kosong, nomor tidak masuk URL atau daftar, pencarian umum Entity tetap code dan name, Users menolak edit akun sendiri, User Groups dan User Roles tidak berubah. Pertahankan kontrak PB-10: My profile menampilkan hanya field yang boleh dibaca, subform tanpa mapping, login penuh, kata sandi saat ini, tema EasyAdmin, tombol submit, NewPasswordType, tolak kiriman field tersembunyi atau hanya-baca, rute pemilik di /profiles. Pertahankan kontrak PB-13: snapshot v6.6.0-export.2, label dan nilai historis, tolak penulisan baru ke jalur tidak aktif, pratinjau tanpa nilai pribadi, pemetaan yang ditinjau, pemulihan snapshot, kredit, LICENSE dan NOTICE. Jangan mengikuti latest. Jangan mulai editor, PB-05, impor definisi atau CLI sinkronisasi.
+
+Ekspor hanya properti definisi yang diizinkan, tanpa ID database, waktu ekspor, nilai profil, isi foto, path, ID berkas atau katalog. NPWP hanya memuat definisi teks. Image hanya memuat definisi. Region hanya memuat konfigurasi field. Gunakan UTF-8, indentasi empat spasi, LF, urutan properti tetap, field menurut posisi lalu kode, dan opsi menurut urutan editor. Ekspor berulang harus identik. Diff membandingkan definisi tanpa menulis database. Uji contoh JSON PLAN.md §6, ekspor ulang identik, field wilayah, image dan NPWP, serta ketiadaan nilai pribadi. Jangan unduh dataset. Katalog tetap lokal.
+
+Belum ada perubahan mapping untuk PB-04 kecuali kebutuhan yang terbukti. Bila mapping berubah, periksa target lalu jalankan php bin/console doctrine:migrations:diff tanpa mengubah migrasi lama. Bila ada migrasi, pakai MariaDB 10.11 sementara terpisah, tinjau SQL kedua arah dan catat versi awal tepat sebelum migrasi tugas. Jalankan php bin/console doctrine:migrations:migrate untuk up → down → up ke versi akhir tugas, kembali ke versi awal lalu ke versi akhir lagi. Periksa php bin/console doctrine:migrations:status, skema dan keutuhan data lama di setiap tahap. Pastikan down memulihkan skema awal tanpa menonaktifkan pengaman data. Jalankan php bin/console doctrine:schema:validate setelah up terakhir.
+
+Sebelum handoff jalankan vendor/bin/phpstan analyse src tests components/ProfileBuilder dari akar proyek, sertakan PHP terdampak lain dan ulangi dengan --debug bila sandbox menghalangi proses paralel. Jalankan php bin/console lint:container, php bin/console lint:yaml config translations, php bin/console lint:twig templates, vendor/bin/phpunit dengan SIM_REGION_SOURCE ke sumber terverifikasi sesuai README.md dan vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/ProfileBuilder. Ulangi tes mandiri komponen karena ekspor dan diff ada di komponen. Sesudah mengubah rute, jalankan php bin/console cache:clear dan php bin/console debug:router. Karena profil, CRUD atau akses berubah, sesuaikan dan jalankan node --check tests/auth.cjs lalu NODE_PATH=$HOME/.npm/_npx/9833c18b2d85bc59/node_modules node tests/auth.cjs. Sesuaikan NODE_PATH bila perlu. Uji kedua bahasa serta URL langsung bila permukaan admin berubah. Perbaiki kegagalan dalam cakupan dan uji ulang. Centang PB-04 hanya jika seluruh kriteria serta pemeriksaan yang berlaku lulus.
+
+Handoff wajib
+- Catat hasil PHPStan dan tiap tahap migrasi. Sertakan kewajiban PHPStan serta siklus up → down → up bila ada migrasi dalam setiap prompt Eksekusi berikutnya.
+- Catat pemeriksaan aktual, hasil, kegagalan, uji ulang dan hambatan per ID di EVIDENCE.md. Bila panjang, gunakan sebagai indeks ringkasan dan tautkan rincian evidence/<ID-tugas>.md. Tautkan bukti dari tracker.
+- Centang hanya tugas yang memenuhi seluruh kriteria. Baca ulang tracker. Hitung dengan alat bantu setiap checkbox utama PB sekali termasuk review dan penerimaan. [x] dan [X] selesai. Abaikan referensi ID, subtugas, tabel keputusan dan skenario uji.
+- Perbarui progres TRACKER.md dan laporkan selesai/total, persentase 100 × selesai / total dengan dua desimal dan jumlah tersisa. Bila total berubah, jelaskan jumlah lama, jumlah baru dan alasannya.
+- Pilih tugas terbuka pertama sesuai urutan dan prasyarat. Gunakan Eksekusi bila siap atau Re-plan bila perlu revisi. Jika terhambat, sebutkan syarat melanjutkan dan fokus pada sisa pekerjaan.
+- Samakan ID, mode dan status di TRACKER.md dan PROMPT.md. Ganti blok “Prompt siap salin” dengan satu prompt mandiri diawali instruksi membaca AGENTS.md. Sertakan lokasi skill dan keempat dokumen, target, prasyarat, batas, pemeriksaan, kriteria selesai, aturan pembaruan selama pengerjaan dan seluruh aturan handoff ini.
+- Periksa tautan tracker ke PROMPT.md#prompt-siap-salin dan bukti terkait. Ringkas hasil, verifikasi, progres dan hambatan. Akhiri jawaban dengan blok yang sama untuk sesi berikutnya. Jangan jalankan penerus.
+- Bila semua tugas tuntas, pertahankan judul “Prompt siap salin”, ganti blok dengan status akhir dan tautan bukti, ubah label tautan tracker menjadi “Status akhir”, lalu tutup dengan hasil dan progres akhir tanpa prompt baru.
+```

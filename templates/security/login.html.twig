@@ -1,0 +1,33 @@
+{% extends '@EasyAdmin/page/login.html.twig' %}
+
+{% block head_fonts %}
+    {{ include('@EasyAdmin/includes/_fonts.html.twig', {
+        theme: dashboard_theme,
+        asset_package: constant('EasyCorp\\Bundle\\EasyAdminBundle\\Asset\\AssetPackage::PACKAGE_NAME'),
+    }, with_context: false) }}
+{% endblock %}
+
+{% block head_stylesheets %}
+    {{ parent() }}
+    {% include 'includes/easyadmin_theme_variables.html.twig' with {theme: dashboard_theme} only %}
+    <link rel="stylesheet" href="{{ asset(admin_stylesheet) }}">
+{% endblock %}
+
+{% block head_favicon %}
+    {% if settings.favicon|default(false) %}
+        <link rel="shortcut icon" href="{{ asset('uploads/logos/' ~ settings.favicon) }}">
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block page_title %}{{ settings.application_name }}{% endblock %}
+{% block header_logo %}<div class="logo">{{ include('_brand.html.twig') }}</div>{% endblock %}
+
+{% block login_form_footer %}
+    <nav class="text-center mt-3" aria-label="{{ 'Language'|trans }}">
+        <a href="{{ path('app_login', {_locale: 'en'}) }}" lang="en">English</a>
+        <span aria-hidden="true"> | </span>
+        <a href="{{ path('app_login', {_locale: 'id'}) }}" lang="id">Bahasa Indonesia</a>
+    </nav>
+{% endblock %}
