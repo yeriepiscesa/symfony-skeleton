@@ -2,17 +2,18 @@
 
 namespace App\Service;
 
-use EasyCorp\Bundle\EasyAdminBundle\Config\Theme;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Option\Font;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Theme;
 
 final class AdminDashboardTheme
 {
-    public function create(): Theme
+    public function create(string $accentColor): Theme
     {
         return Theme::new()
-            ->font(base: FONT::Rubik)
-            ->grays('stone')
-            ->radius('none')
-            ->spacing('sm');
+            ->primaryColor($accentColor)
+            ->font(base: Font::Inter)
+            ->grays('slate')
+            ->radius('0.5rem')
+            ->spacing('md');
     }
 }

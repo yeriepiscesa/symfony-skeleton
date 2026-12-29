@@ -18,6 +18,9 @@ use Symfony\Component\Security\Core\User\UserInterface;
 #[AdminDashboard(routePath: '/admin', routeName: 'admin')]
 final class DashboardController extends AbstractDashboardController
 {
+    /** Accent color for buttons, links, and the active menu item. */
+    public const ACCENT_COLOR = '#2563eb';
+
     public function __construct(
         private readonly ApplicationSettings $settings,
         private readonly AdminDashboardTheme $dashboardTheme,
@@ -34,7 +37,7 @@ final class DashboardController extends AbstractDashboardController
     {
         $brand = $this->renderView('_brand.html.twig', ['settings' => $this->settings->values()]);
 
-        $dashboard = Dashboard::new()->setTitle(trim($brand))->setLocales(ApplicationSettings::LANGUAGES)->setTheme($this->dashboardTheme->create());
+        $dashboard = Dashboard::new()->setTitle(trim($brand))->setLocales(ApplicationSettings::LANGUAGES)->setTheme($this->dashboardTheme->create(self::ACCENT_COLOR));
         if ($path = $this->settings->faviconAssetPath()) {
             $dashboard->setFaviconPath($path);
         }
