@@ -1,0 +1,16 @@
+{% extends '@EasyAdmin/crud/index.html.twig' %}
+
+{% block batch_actions %}
+    {% if has_batch_actions %}
+        <div class="batch-actions" inert>
+            <div class="btn-group">
+                <twig:ea:Button htmlElement="button" type="button" color="secondary" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">{{ 'Bulk actions'|trans }}</twig:ea:Button>
+                <twig:ea:ActionMenu:ActionList align="end">
+                    {% for action in batch_actions %}
+                        <twig:ea:ActionMenu:ActionList:Item label="{{ action.label|trans }}" icon="{{ action.icon }}" class="{{ action.cssClass }}" htmlAttributes="{{ action.htmlAttributes|ea_html_attrs }}" url="{{ action.linkUrl }}" />
+                    {% endfor %}
+                </twig:ea:ActionMenu:ActionList>
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}

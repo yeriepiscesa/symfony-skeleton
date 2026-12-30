@@ -39,6 +39,9 @@ Code: Kode
 Name: Nama
 Level: Tingkat
 Superadmin: Superadmin
+Set superadmin: Jadikan superadmin
+Unset superadmin: Cabut superadmin
+Bulk actions: Aksi massal
 You cannot revoke your own superadmin access.: Anda tidak dapat mencabut akses superadmin Anda sendiri.
 Active roles: Peran aktif
 Application Settings: Pengaturan Aplikasi
