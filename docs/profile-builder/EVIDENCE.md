@@ -40,6 +40,10 @@ Selesai. Form Profile Builder terpasang pada Users dan Application → Entity. P
 
 Selesai. My profile menampilkan field pemilik `read` dan `edit`, memakai subform tanpa mapping, login penuh dan kata sandi saat ini. Unggah, ganti dan hapus foto, kata sandi salah, akses hanya-baca, kiriman tersembunyi dan ganti kata sandi diuji. PHPUnit 216 tes, komponen 146 tes, PHPStan, lint, rute dan tes Chrome en/id lulus. Mapping tidak berubah. [Rincian PB-10](evidence/PB-10.md#verifikasi-akhir)
 
+## PB-04
+
+Terbuka. Ekspor deterministik dan perbandingan definisi tersedia di komponen. Tes mandiri 151 tes, PHPStan, lint dan tes Chrome lulus. PHPUnit tanpa `SIM_REGION_SOURCE` melewati 2 tes karena sumber GZIP terverifikasi tidak ada. Dataset tidak diunduh. [Rincian PB-04](evidence/PB-04.md)
+
 ## Pencatatan per tugas
 
 Gunakan judul sesuai ID tugas, misalnya `## PB-00`. Catat pemeriksaan atau perintah, hasil aktual, rujukan ke keputusan atau skenario terkait, dan hambatan. Simpan riwayat kegagalan serta hasil uji ulang tanpa kredensial atau nilai profil.
