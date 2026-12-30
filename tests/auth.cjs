@@ -30,7 +30,7 @@ async function test() {
                 ('npwp', 'text', 'text', 'plain', '{\\"en\\":\\"NPWP\\",\\"id\\":\\"NPWP\\"}', '{}', 'hidden', 0, 20, 1, '{}', 2),
                 ('photo', 'image', 'file', 'image', '{\\"en\\":\\"Photo\\",\\"id\\":\\"Foto\\"}', '{}', 'hidden', 0, 30, 1, '{}', 2)");
         `], { env, stdio: ['ignore', 'pipe', 'inherit'] });
-        consoleCommand('app:create-admin', ['manager', 'manager@example.org', 'Test Manager', password, password, ''].join('\n'));
+        consoleCommand('app:create-admin', ['manager', 'manager@example.org', 'Test', 'Manager', password, password, ''].join('\n'));
         server = spawn('php', ['-d', 'variables_order=EGPCS', '-S', '127.0.0.1:18767', '-t', 'public'], { env, stdio: 'ignore' });
         browser = await chromium.launch({ channel: 'chrome' });
         assert.equal(server.exitCode, null);
@@ -43,6 +43,13 @@ async function test() {
         };
         const body = () => page.locator('body').innerText();
         const fill = (name, value) => page.locator('[name="' + name + '"]').fill(value);
+        const assertTwoColumns = async (first, second) => {
+            const left = await page.locator(first).boundingBox();
+            const right = await page.locator(second).boundingBox();
+            assert.ok(left.x + left.width <= right.x);
+            assert.ok(Math.abs(left.y - right.y) < 1);
+            assert.ok(Math.abs(left.width - right.width) < 1);
+        };
         const submit = async selector => {
             await Promise.all([page.waitForNavigation(), page.locator(selector || 'form button[type=submit]').first().click()]);
         };
@@ -133,10 +140,11 @@ async function test() {
         assert.equal(await sidebar.getByRole('button', { name: 'Aplikasi', exact: true }).getAttribute('aria-expanded'), 'true');
         await visit('/admin/profile');
         assert.match(await body(), /Profil saya/);
-        assert.equal(await page.locator('.page-actions a[aria-label="Tutup"]').getAttribute('href'), '/admin');
+        await assertTwoColumns('#form_firstName', '#form_lastName');
+        await assertTwoColumns('#form_newPassword_first', '#form_newPassword_second');
         await checkTheme();
         await visit('/admin/user?_locale=en');
-        assert.match(await body(), /Test Manager/);
+        assert.match(await body(), /Test\s+Manager/);
         assert.match(await body(), /User Management/);
         await page.getByRole('button', { name: 'Application', exact: true }).click();
         assert.equal(await page.innerText('a[href$="/admin/company-entity"]'), 'Entity');
@@ -151,7 +159,6 @@ async function test() {
             .toISOString().slice(0, 16).replace('T', ' ');
         await submit('a[href$="/admin/settings"]');
         assert.match(await body(), /Application Settings/);
-        assert.equal(await page.locator('.page-actions a[aria-label="Close"]').getAttribute('href'), '/admin');
         assert.equal(await page.inputValue('#form_application_name'), 'SIM');
         const saveSettings = () => submit('.page-actions button[type=submit][form="settings-form"]');
         const png = { name: 'logo.png', mimeType: 'image/png' };
@@ -218,8 +225,20 @@ async function test() {
             assert.match(await body(), new RegExp(name + ' Updated'));
             assert.match(await page.locator('#flash-messages').innerText(), new RegExp(model.replace(/([a-z])([A-Z])/g, '$1 $2') + ' updated'));
         }
-        await visit('/admin/user-role/1/edit');
+        await visit('/admin/user-role/new?_locale=id');
+        assert.ok(await page.getByRole('button', { name: 'Kembali ke daftar', exact: true }).isVisible());
+        await visit('/admin/user-role/1/edit?_locale=en');
         assert.ok(await page.isDisabled('#UserRole_superadmin'));
+        const backToRoles = page.getByRole('button', { name: 'Back to listing', exact: true });
+        assert.ok(await backToRoles.locator('.fa-arrow-left').isVisible());
+        assert.match(await backToRoles.getAttribute('class'), /\bbtn-outline\b/);
+        if (loginTheme === '/css/admin.css') {
+            const title = await page.locator('.content-header h1.title').boundingBox();
+            const back = await backToRoles.boundingBox();
+            assert.ok(Math.abs(title.y + title.height / 2 - back.y - back.height / 2) < 1);
+        }
+        await submit('.page-actions a.action-index');
+        assert.equal(new URL(page.url()).pathname, '/admin/user-role');
         await visit('/admin/company-entity/new');
         await fill('CompanyEntity[code]', 'BR02');
         await fill('CompanyEntity[name]', 'Second Branch');
@@ -289,11 +308,8 @@ async function test() {
         };
         const saveUser = () => submit('button.action-saveAndReturn');
         await visit('/admin/user/new');
-        const userFieldWidth = async id => (await page.locator('#User_' + id).boundingBox()).width;
-        const usernameWidth = await userFieldWidth('username');
-        for (const id of ['newPassword_first', 'newPassword_second']) {
-            assert.equal(await userFieldWidth(id), usernameWidth);
-        }
+        await assertTwoColumns('#User_firstName', '#User_lastName');
+        await assertTwoColumns('#User_newPassword_first', '#User_newPassword_second');
         const membershipTable = page.getByRole('table', { name: 'Memberships' });
         const membershipHeaders = membershipTable.getByRole('columnheader');
         assert.equal(await membershipHeaders.count(), 7);
@@ -324,7 +340,8 @@ async function test() {
         await addMembership('2', '1', '2', '1');
         await field(3, 'primary').check();
         await fill('User[username]', 'reader');
-        await fill('User[fullName]', 'Test Reader');
+        await fill('User[firstName]', 'Test');
+        await fill('User[lastName]', 'Reader');
         await fill('User[email]', 'reader@example.org');
         await fill('User[newPassword][first]', password);
         await fill('User[newPassword][second]', password);
@@ -332,7 +349,7 @@ async function test() {
         await page.setInputFiles('#User_profile_personal_photo_file', { name: 'photo.png', mimeType: 'image/png', buffer: Buffer.from(
             'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64') });
         await submit('button.action-saveAndReturn');
-        assert.match(await body(), /Test Reader/);
+        assert.match(await body(), /Test\s+Reader/);
         assert.match(await page.locator('#flash-messages').innerText(), /User created/);
         await logout();
         await login('reader@example.org', password);
@@ -369,7 +386,8 @@ async function test() {
         assert.equal(await page.inputValue('#form_profile_personal_note'), 'Hello');
         const token = await page.inputValue('[name="form[_token]"]');
         const hidden = await page.request.post('/admin/profile', { form: {
-            'form[fullName]': 'Test Reader',
+            'form[firstName]': 'Test',
+            'form[lastName]': 'Reader',
             'form[email]': 'reader@example.org',
             'form[currentPassword]': password,
             'form[profile][personal][note]': 'Hello',
@@ -378,7 +396,8 @@ async function test() {
         }});
         assert.equal(hidden.status(), 422);
         const readonly = await page.request.post('/admin/profile', { form: {
-            'form[fullName]': 'Test Reader',
+            'form[firstName]': 'Test',
+            'form[lastName]': 'Reader',
             'form[email]': 'reader@example.org',
             'form[currentPassword]': password,
             'form[profile][personal][note]': 'Hello',
@@ -408,12 +427,12 @@ async function test() {
         await visit('/admin/user', 403);
         await visit('/admin/user/1/edit', 403);
         await visit('/admin/profile');
-        await fill('form[fullName]', 'Updated Reader');
+        await fill('form[firstName]', 'Updated');
         await fill('form[currentPassword]', 'incorrect');
         await saveProfile();
         await visit('/admin/profile');
-        assert.equal(await page.inputValue('#form_fullName'), 'Test Reader');
-        await fill('form[fullName]', 'Updated Reader');
+        assert.equal(await page.inputValue('#form_firstName'), 'Test');
+        await fill('form[firstName]', 'Updated');
         await fill('form[currentPassword]', password);
         await saveProfile();
         assert.match(await body(), /Profile updated/);

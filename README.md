@@ -51,7 +51,8 @@ Aplikasi tidak menyediakan akun bawaan. Untuk membuat **Superadmin** pertama, bu
    | --- | --- |
    | Username | Gunakan nama unik seperti `admin.sim`. Karakter yang diizinkan adalah huruf A–Z, a–z, angka, titik, garis bawah, dan tanda hubung. |
    | Email | Masukkan alamat email unik, misalnya `admin@example.com`. |
-   | Full name | Masukkan nama lengkap pengelola akun. |
+   | First name | Masukkan nama depan atau nama tunggal pengelola akun. |
+   | Last name (optional) | Masukkan nama belakang jika ada. |
    | Password | Gunakan minimal 12 karakter dan maksimal 72 bita. |
    | Confirm password | Ketik ulang kata sandi yang sama. |
 

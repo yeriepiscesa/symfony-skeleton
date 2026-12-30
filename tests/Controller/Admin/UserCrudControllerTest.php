@@ -40,6 +40,38 @@ final class UserCrudControllerTest extends CrudControllerTestCase
         self::assertResponseStatusCodeSame(403);
     }
 
+    public function testDeleteProtectsReservedUsernameAndCurrentAccount(): void
+    {
+        $admin = $this->createUser(superadmin: true);
+        $protected = $this->createUser();
+        $protected->username = 'SuperAdmin';
+        $protected->email = 'superadmin@example.org';
+        $this->entityManager->flush();
+        $reader = $this->createUser();
+        $this->client->loginUser($admin);
+
+        $page = $this->client->request('GET', $this->generateIndexUrl());
+        self::assertResponseIsSuccessful();
+        self::assertNotNull($admin->id);
+        self::assertNotNull($protected->id);
+        self::assertNotNull($reader->id);
+        $this->assertIndexEntityActionNotExists(Action::DELETE, $admin->id);
+        $this->assertIndexEntityActionNotExists(Action::DELETE, $protected->id);
+        $this->assertIndexEntityActionExists(Action::DELETE, $reader->id);
+        $token = $page->filter('#action-confirmation-form input[name=token]')->attr('value');
+
+        foreach ([$admin, $protected] as $user) {
+            $this->client->request('POST', $this->getCrudUrl(Action::DELETE, $user->id), ['token' => $token]);
+            self::assertResponseStatusCodeSame(403);
+        }
+        $this->client->request('POST', $this->getCrudUrl(Action::DELETE, $reader->id), ['token' => $token]);
+        self::assertResponseRedirects($this->generateIndexUrl());
+
+        $repository = $this->entityManager->getRepository(User::class);
+        self::assertSame(0, $repository->count(['username' => 'reader']));
+        self::assertSame(1, $repository->count(['username' => 'SuperAdmin']));
+    }
+
     public function testCreatingAUserRequiresMatchingPasswords(): void
     {
         $this->client->loginUser($this->createUser(superadmin: true));
@@ -47,7 +79,10 @@ final class UserCrudControllerTest extends CrudControllerTestCase
         $sections = $page->filter('.form-fieldset');
         self::assertSame(['User Data', 'Memberships'], $sections->filter('.form-fieldset-title')->each(static fn (Crawler $title) => $title->text()));
         self::assertSelectorExists('#User_username.form-control');
-        self::assertSelectorExists('#User_fullName.form-control');
+        self::assertSelectorExists('.col-md-6 #User_firstName.form-control');
+        self::assertSelectorExists('.col-md-6 #User_lastName.form-control');
+        self::assertSelectorExists('.col-md-6 #User_newPassword_first');
+        self::assertSelectorExists('.col-md-6 #User_newPassword_second');
         self::assertSelectorExists('#User_email.form-control');
         self::assertSelectorExists('#User_active');
         self::assertSelectorExists('.form-group #User_username');
@@ -60,7 +95,8 @@ final class UserCrudControllerTest extends CrudControllerTestCase
         $password = bin2hex(random_bytes(16));
         $values = [
             'User[username]' => 'new.reader',
-            'User[fullName]' => 'New Reader',
+            'User[firstName]' => 'New',
+            'User[lastName]' => 'Reader',
             'User[email]' => 'new.reader@example.org',
             'User[newPassword][first]' => $password,
             'User[newPassword][second]' => bin2hex(random_bytes(16)),
@@ -74,9 +110,10 @@ final class UserCrudControllerTest extends CrudControllerTestCase
         $this->client->submit($invalid->filter('button.action-saveAndReturn')->form(), $values);
         self::assertResponseRedirects();
         $this->client->followRedirect();
-        self::assertSelectorTextContains('tbody', 'New Reader');
         $created = $repository->findOneBy(['username' => 'new.reader']);
         self::assertNotNull($created);
+        self::assertSame('New', $created->firstName);
+        self::assertSame('Reader', $created->lastName);
         self::assertSame(['ROLE_USER'], $created->getRoles());
         self::assertTrue($this->hasher->isPasswordValid($created, $password));
     }
@@ -94,14 +131,13 @@ final class UserCrudControllerTest extends CrudControllerTestCase
             $page->filter('.form-fieldset-title')->each(static fn (Crawler $title) => $title->text()),
         );
         $this->client->submit($page->filter('button.action-saveAndReturn')->form(), [
-            'User[fullName]' => 'Updated Reader',
+            'User[firstName]' => 'Updated',
         ]);
         self::assertResponseRedirects();
         $this->client->followRedirect();
-        self::assertSelectorTextContains('tbody', 'Updated Reader');
+        self::assertSelectorTextContains(sprintf('tbody tr[data-id="%d"] td[data-column=firstName]', $reader->id), 'Updated');
         $updated = $this->entityManager->find(User::class, $reader->id);
         self::assertNotNull($updated);
         self::assertSame($hash, $updated->getPassword());
-        $this->assertIndexEntityActionNotExists(Action::DELETE, $reader->id);
     }
 }

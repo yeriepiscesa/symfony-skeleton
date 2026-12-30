@@ -31,7 +31,11 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, \String
 
     #[ORM\Column(length: 120)]
     #[Assert\NotBlank, Assert\Length(max: 120)]
-    public ?string $fullName = null;
+    public ?string $firstName = null;
+
+    #[ORM\Column(length: 120, nullable: true)]
+    #[Assert\Length(max: 120)]
+    public ?string $lastName = null;
 
     #[ORM\Column]
     private string $password;
@@ -72,7 +76,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, \String
 
     public function __toString(): string
     {
-        return (string) $this->fullName;
+        return trim($this->firstName.' '.$this->lastName);
     }
 
     public function getUserIdentifier(): string

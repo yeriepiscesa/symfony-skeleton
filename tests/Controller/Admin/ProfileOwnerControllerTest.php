@@ -177,7 +177,8 @@ final class ProfileOwnerControllerTest extends ControllerTestCase
         self::assertIsString($token);
         $this->client->request('POST', '/admin/profile', [
             'form' => [
-                'fullName' => 'Test Reader',
+                'firstName' => 'Test',
+                'lastName' => 'Reader',
                 'email' => 'reader@example.org',
                 'currentPassword' => $this->password,
                 'profile' => ['personal' => ['secret' => 'injected']],
@@ -196,7 +197,8 @@ final class ProfileOwnerControllerTest extends ControllerTestCase
         self::assertIsString($token);
         $this->client->request('POST', '/admin/profile', [
             'form' => [
-                'fullName' => 'Test Reader',
+                'firstName' => 'Test',
+                'lastName' => 'Reader',
                 'email' => 'reader@example.org',
                 'currentPassword' => $this->password,
                 'profile' => ['personal' => ['bio' => 'Hacked bio', 'note' => 'Keep']],
@@ -212,7 +214,7 @@ final class ProfileOwnerControllerTest extends ControllerTestCase
         $page = $this->client->request('GET', '/admin/profile');
         $this->client->request('POST', '/admin/profile', [
             'form' => [
-                'fullName' => 'Hacked',
+                'firstName' => 'Hacked',
                 'email' => 'reader@example.org',
                 'currentPassword' => $this->password,
                 'profile' => ['personal' => ['note' => 'Nope']],
@@ -223,7 +225,7 @@ final class ProfileOwnerControllerTest extends ControllerTestCase
         $this->entityManager->clear();
         $afterCsrf = $this->entityManager->find(User::class, $this->owner->id);
         self::assertInstanceOf(User::class, $afterCsrf);
-        self::assertSame('Test Reader', $afterCsrf->fullName);
+        self::assertSame('Test Reader', (string) $afterCsrf);
         unset($page);
 
         $next = bin2hex(random_bytes(16));

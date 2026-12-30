@@ -20,19 +20,19 @@ final class ProfileControllerTest extends ControllerTestCase
         self::assertSelectorExists('#form_newPassword_first');
         self::assertSelectorExists('script[src$="/js/password-toggle.js"]');
         $this->client->submitForm('Save changes', [
-            'form[fullName]' => 'Updated Reader',
+            'form[firstName]' => 'Updated',
             'form[currentPassword]' => bin2hex(random_bytes(16)),
         ]);
         self::assertResponseIsUnprocessable();
         $this->client->request('GET', '/admin/profile');
-        self::assertInputValueSame('form[fullName]', 'Test Reader');
+        self::assertInputValueSame('form[firstName]', 'Test');
 
         $this->client->submitForm('Save changes', [
-            'form[fullName]' => 'Updated Reader',
+            'form[firstName]' => 'Updated',
             'form[currentPassword]' => $this->password,
         ]);
         self::assertResponseRedirects('/admin/profile');
         $this->client->followRedirect();
-        self::assertInputValueSame('form[fullName]', 'Updated Reader');
+        self::assertInputValueSame('form[firstName]', 'Updated');
     }
 }

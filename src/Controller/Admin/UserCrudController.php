@@ -47,8 +47,9 @@ final class UserCrudController extends AbstractCrudController
     public function configureCrud(Crud $crud): Crud
     {
         return $crud->setEntityLabelInSingular('User')->setEntityLabelInPlural('Users')
-            ->setSearchFields(['username', 'fullName', 'email'])
+            ->setSearchFields(['username', 'firstName', 'lastName', 'email'])
             ->addFormTheme('admin/user_form_theme.html.twig')
+            ->addFormTheme('form/new_password_theme.html.twig')
             ->addFormTheme('form/profile_theme.html.twig');
     }
 
@@ -56,7 +57,9 @@ final class UserCrudController extends AbstractCrudController
     {
         $actions = CrudFormCloseActionConfigurator::apply($actions);
 
-        return $actions->disable(Action::DELETE)
+        return $actions->disable(Action::BATCH_DELETE)
+            ->update(Crud::PAGE_INDEX, Action::DELETE, fn (Action $action) => $action->displayIf($this->canDelete(...)))
+            ->update(Crud::PAGE_DETAIL, Action::DELETE, fn (Action $action) => $action->displayIf($this->canDelete(...)))
             ->update(Crud::PAGE_INDEX, Action::EDIT, fn (Action $action) =>
                 $action->displayIf(fn (User $user) => $user !== $this->getUser()));
     }
@@ -74,7 +77,8 @@ final class UserCrudController extends AbstractCrudController
     {
         yield FormField::addFieldset('User Data');
         yield TextField::new('username', 'Username')->setRequired(true);
-        yield TextField::new('fullName', 'Full name')->setRequired(true);
+        yield TextField::new('firstName', 'First name')->setRequired(true)->setColumns('col-md-6');
+        yield TextField::new('lastName', 'Last name')->setRequired(false)->setColumns('col-md-6');
         yield EmailField::new('email', 'Email')->setRequired(true);
         yield BooleanField::new('active', 'Active')->renderAsSwitch(false);
         yield ArrayField::new('activeUserRoles', 'Active roles')->onlyOnIndex();
@@ -82,9 +86,9 @@ final class UserCrudController extends AbstractCrudController
         $new = Crud::PAGE_NEW === $pageName;
         yield Field::new('newPassword', 'New password')->onlyOnForms()
             ->setFormType(NewPasswordType::class)->setRequired($new)
-            ->setDefaultColumns('col-md-6 col-xxl-5')
+            ->setColumns(12)
             ->setFormTypeOption('constraints', NewPasswordType::constraints($new))
-            ->setHelp($new ? 'Use at least 12 characters.' : 'Leave blank to keep the current password.');
+            ->setFormTypeOption('help', $new ? 'Use at least 12 characters.' : 'Leave blank to keep the current password.');
 
         yield FormField::addFieldset('Memberships');
         yield CollectionField::new('memberships', 'Memberships')
@@ -136,5 +140,19 @@ final class UserCrudController extends AbstractCrudController
     public function updateEntity(EntityManagerInterface $entityManager, object $entityInstance): void
     {
         $this->profileCrudService->update($entityManager, $entityInstance);
+    }
+
+    public function deleteEntity(EntityManagerInterface $entityManager, object $entityInstance): void
+    {
+        if (!$this->canDelete($entityInstance)) {
+            throw $this->createAccessDeniedException();
+        }
+
+        parent::deleteEntity($entityManager, $entityInstance);
+    }
+
+    private function canDelete(User $user): bool
+    {
+        return 'superadmin' !== strtolower((string) $user->username) && $user !== $this->getUser();
     }
 }

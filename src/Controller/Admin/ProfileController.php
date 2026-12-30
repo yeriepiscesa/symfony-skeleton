@@ -39,7 +39,8 @@ final class ProfileController extends AbstractController
     {
         $originalHash = $user->getPassword();
         $builder = $this->createFormBuilder($user)
-            ->add('fullName', TextType::class, ['label' => 'Full name'])
+            ->add('firstName', TextType::class, ['label' => 'First name'])
+            ->add('lastName', TextType::class, ['label' => 'Last name', 'required' => false])
             ->add('email', EmailType::class, ['label' => 'Email'])
             ->add('currentPassword', PasswordType::class, [
                 'mapped' => false, 'label' => 'Current password',

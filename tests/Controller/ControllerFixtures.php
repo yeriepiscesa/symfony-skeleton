@@ -33,7 +33,8 @@ trait ControllerFixtures
         $user = new User();
         $user->username = $superadmin ? 'manager' : 'reader';
         $user->email = $user->username.'@example.org';
-        $user->fullName = $superadmin ? 'Test Manager' : 'Test Reader';
+        $user->firstName = 'Test';
+        $user->lastName = $superadmin ? 'Manager' : 'Reader';
         $user->setPassword($this->hasher->hashPassword($user, $this->password));
 
         if ($superadmin) {

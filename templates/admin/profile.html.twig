@@ -1,26 +1,28 @@
 {% extends '@EasyAdmin/page/content.html.twig' %}
-{% form_theme form with ['@EasyAdmin/crud/form_theme.html.twig', 'form/profile_theme.html.twig'] only %}
+{% form_theme form with ['@EasyAdmin/crud/form_theme.html.twig', 'form/profile_theme.html.twig', 'form/new_password_theme.html.twig'] only %}
 
 {% block body_class %}{{ parent() }} ea-edit{% endblock %}
 {% block content_title %}{{ 'My profile'|trans }}{% endblock %}
 {% block page_actions %}
     <twig:ea:Button type="submit" color="primary" form="profile-form">{{ 'Save changes'|trans }}</twig:ea:Button>
-    <twig:ea:Button href="{{ path(ea().dashboardRouteName) }}" variant="ghost" icon="internal:xmark" role="link" aria-label="{{ 'action.close'|trans(domain: 'EasyAdminBundle') }}" />
 {% endblock %}
 {% block main %}
-    <div class="col-12 col-lg-6">
-        <p>{{ 'Username'|trans }} <strong>{{ app.user.username }}</strong></p>
-        {{ form_start(form, {attr: {id: 'profile-form'}}) }}
+    {{ form_start(form, {attr: {id: 'profile-form', class: 'col-12 col-lg-6'}}) }}
+        <div>
+            <p>{{ 'Username'|trans }} <strong>{{ app.user.username }}</strong></p>
             {{ form_errors(form) }}
-            {{ form_row(form.fullName) }}
+            <div class="row">
+                <div class="col-md-6">{{ form_row(form.firstName) }}</div>
+                <div class="col-md-6">{{ form_row(form.lastName) }}</div>
+            </div>
             {{ form_row(form.email) }}
             {% if form.profile is defined %}
                 {{ form_row(form.profile) }}
             {% endif %}
             {{ form_row(form.currentPassword) }}
             {{ form_row(form.newPassword) }}
-        {{ form_end(form) }}
-    </div>
+        </div>
+    {{ form_end(form) }}
 {% endblock %}
 
 {% block body_javascript %}

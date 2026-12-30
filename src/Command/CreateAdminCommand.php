@@ -26,7 +26,8 @@ final class CreateAdminCommand
         $user = new User();
         $user->username = $ask('Username');
         $user->email = $ask('Email');
-        $user->fullName = $ask('Full name');
+        $user->firstName = $ask('First name');
+        $user->lastName = $ask('Last name (optional)');
         $errors = $validator->validate($user);
         if (count($errors)) {
             foreach ($errors as $error) {

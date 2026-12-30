@@ -242,7 +242,7 @@ final class ProfileAccessControllerTest extends ControllerTestCase
         $user = new User();
         $user->username = $name;
         $user->email = $name.'@example.org';
-        $user->fullName = $name;
+        $user->firstName = $name;
         $user->setPassword($this->hasher->hashPassword($user, $this->password));
         $this->entityManager->persist($user);
         $this->entityManager->flush();

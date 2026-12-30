@@ -85,7 +85,8 @@ final class ProfileCrudTest extends AbstractCrudTestCase
         $photo = $this->upload();
         $form = $page->filter('button.action-saveAndReturn')->form();
         $form['User[username]'] = 'profile.reader';
-        $form['User[fullName]'] = 'Profile Reader';
+        $form['User[firstName]'] = 'Profile';
+        $form['User[lastName]'] = 'Reader';
         $form['User[email]'] = 'profile.reader@example.org';
         $form['User[newPassword][first]'] = $password;
         $form['User[newPassword][second]'] = $password;
