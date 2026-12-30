@@ -89,6 +89,20 @@ async function test() {
         assert.equal(await sidebarWidth(), 230);
         assert.equal(await activeSidebarPath(), '/admin');
         if (loginTheme === '/css/admin.css') {
+            await page.setViewportSize({ width: 1920, height: 900 });
+            const contentWidth = () => page.locator('.content-wrapper').evaluate(element => element.offsetWidth);
+            const contentToggle = page.locator('.ea-layout-toggle-content');
+            assert.equal(await contentWidth(), 1440);
+            await contentToggle.click();
+            assert.equal(await contentToggle.getAttribute('aria-expanded'), 'true');
+            await page.reload();
+            assert.ok(await contentWidth() > 1440);
+            await contentToggle.click();
+            assert.equal(await contentToggle.getAttribute('aria-expanded'), 'false');
+            await page.reload();
+            assert.equal(await contentWidth(), 1440);
+            await page.setViewportSize({ width: 1440, height: 900 });
+
             const account = sidebar.getByRole('button', { name: 'Test Manager' });
             const profileLink = sidebar.getByRole('link', { name: 'Profil saya' });
             await account.click();

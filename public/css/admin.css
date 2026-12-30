@@ -45,7 +45,6 @@
     --form-focus-ring-color: color-mix(in srgb, var(--admin-accent) 25%, transparent);
     --form-control-border-radius: var(--admin-radius);
     --form-fieldset-border-color: var(--admin-border);
-    --form-fieldset-frame-bg: var(--admin-card);
     --form-fieldset-header-color: var(--admin-text);
 
     --button-border-radius: var(--admin-radius);
@@ -217,6 +216,26 @@ body.ea {
 }
 
 @media (min-width: 992px) {
+    .wrapper {
+        --main-content-gap: 0px;
+        --lg-content-padding-left: 32px;
+        --lg-content-padding-right: 32px;
+    }
+
+    .main-content {
+        border: 0;
+        border-radius: 0;
+    }
+
+    .content-top {
+        block-size: 60px;
+        padding-inline: var(--lg-content-padding-left) var(--lg-content-padding-right);
+    }
+
+    section.content-header {
+        padding-block-start: 28px;
+    }
+
     .ea-sidebar-width-normal .ea-sidebar {
         position: sticky;
         inset-block-start: 0;
@@ -259,7 +278,7 @@ body.ea {
 }
 
 section.content-header {
-    margin-bottom: 1.5rem;
+    margin-block-end: 8px;
     box-shadow: none;
 }
 
@@ -274,14 +293,14 @@ section.content-header > .content-header-title > h1.title {
 .form-fieldset,
 .datagrid,
 .content-body .field-form_panel,
-.content-body > form {
+.content-body > form:not(:has(.form-fieldset:not(.form-fieldset-no-header))) {
     background: var(--admin-card);
     border: 1px solid var(--admin-border);
     border-radius: var(--admin-card-radius);
     box-shadow: var(--admin-shadow);
 }
 
-.content-body > form {
+.content-body > form:not(:has(.form-fieldset:not(.form-fieldset-no-header))) {
     padding: 22px;
 }
 
@@ -294,13 +313,42 @@ section.content-header > .content-header-title > h1.title {
     background: var(--admin-card);
 }
 
-.content-panel-header,
-.form-fieldset-header {
+.content-panel-header {
     border-block-end-color: var(--admin-border);
 }
 
 .form-fieldset {
     padding: 6px;
+}
+
+.form-fieldset:not(.form-fieldset-no-header) {
+    --form-fieldset-spacing: 22px;
+    --form-fieldset-panel-bg: transparent;
+    --form-fieldset-panel-shadow: none;
+    padding: 0;
+}
+
+.form-fieldset-header {
+    padding: 16px var(--form-fieldset-spacing);
+    border-block-end: 1px solid var(--admin-border);
+}
+
+.form-fieldset-header:has([aria-expanded="false"]) {
+    border-block-end-color: transparent;
+}
+
+.form-fieldset-header.collapsible {
+    padding-inline-end: calc(var(--form-fieldset-spacing) + var(--icon-size-sm) + 12px);
+}
+
+.form-fieldset-header .form-fieldset-title .form-fieldset-title-content {
+    font-size: 1.125rem;
+    line-height: 1.35;
+}
+
+.form-fieldset:not(.form-fieldset-no-header) > fieldset > .form-fieldset-body {
+    border: 0;
+    border-radius: 0;
 }
 
 .form-control,
