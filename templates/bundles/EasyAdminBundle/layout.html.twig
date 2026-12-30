@@ -1,5 +1,12 @@
 {% extends '@!EasyAdmin/layout.html.twig' %}
 
+{% block flash_messages %}{% endblock %}
+
+{% block content_header_wrapper %}
+    {{ include(ea().templatePath('flash_messages')) }}
+    {{ parent() }}
+{% endblock %}
+
 {% block sidebar_footer %}
     {% if ea.user %}
         <twig:ea:ActionMenu class="sidebar-account user-menu-wrapper dropup {{ is_granted(impersonator_permission) ? 'user-is-impersonated' }}">

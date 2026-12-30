@@ -319,6 +319,27 @@ section.content-header {
     box-shadow: none;
 }
 
+body.ea .content-wrapper #flash-messages {
+    padding-inline: 0;
+    padding-block-start: 20px;
+    background: transparent;
+}
+
+body.ea .content-wrapper #flash-messages .alert {
+    margin-block: 0;
+}
+
+body.ea .content-wrapper:has(#flash-messages) .content-header {
+    padding-block-start: 16px;
+}
+
+@media (min-width: 992px) {
+    body.ea .content-wrapper #flash-messages {
+        padding-block-start: 24px;
+        background: transparent;
+    }
+}
+
 @media (width < 992px) {
     .page-content.ea-edit .content-header {
         position: sticky;
