@@ -5,7 +5,6 @@
 {% block content_title %}{{ 'Application Settings'|trans }}{% endblock %}
 {% block page_actions %}
     <twig:ea:Button type="submit" color="primary" form="settings-form">{{ 'Save changes'|trans }}</twig:ea:Button>
-    <twig:ea:Button href="{{ path(ea().dashboardRouteName) }}" variant="ghost" icon="internal:xmark" role="link" aria-label="{{ 'action.close'|trans(domain: 'EasyAdminBundle') }}" />
 {% endblock %}
 {% block main %}
     {{ form_start(form, {attr: {id: 'settings-form', class: 'col-12 col-xl-9'}}) }}
