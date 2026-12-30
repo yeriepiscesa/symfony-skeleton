@@ -330,7 +330,6 @@ section.content-header > .content-header-title > h1.title {
 
 .content-panel,
 .form-fieldset:not(.form-fieldset-no-header),
-.datagrid,
 .content-body .field-form_panel,
 .content-body > form:not(:has(.form-fieldset:not(.form-fieldset-no-header))) {
     background: var(--admin-card);
@@ -341,15 +340,6 @@ section.content-header > .content-header-title > h1.title {
 
 .content-body > form:not(:has(.form-fieldset:not(.form-fieldset-no-header))) {
     padding: 22px;
-}
-
-.datagrid {
-    background: var(--admin-card);
-}
-
-.datagrid table {
-    --bs-table-bg: var(--admin-card);
-    background: var(--admin-card);
 }
 
 .content-panel-header {
@@ -454,16 +444,83 @@ select.form-select:focus,
     box-shadow: 0 1px 2px 0 color-mix(in srgb, var(--admin-accent) 18%, transparent);
 }
 
-.datagrid {
-    overflow: hidden;
+.datagrid-panel {
+    padding: clamp(12px, 2vw, 28px);
 }
 
-.datagrid thead th {
-    background: var(--content-search-bg);
+.table-responsive:has(> .collection-table) {
+    position: relative;
 }
 
-.datagrid thead :is(a, span:not(.icon)) {
-    font-weight: 600;
+.datagrid-panel .datagrid,
+.collection-table {
+    --bs-table-bg: transparent;
+    font-size: 13px;
+}
+
+.datagrid-panel .datagrid thead th,
+.collection-table thead th {
+    box-shadow: inset 0 -1px 0 var(--table-cell-border-color);
+}
+
+.datagrid-panel .datagrid thead :is(a, span:not(.icon, .visually-hidden)),
+.collection-table thead th {
+    padding: 12px;
+    font-family: var(--font-family-monospace);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.collection-table :is(th, td) {
+    border: 0;
+}
+
+.collection-table thead th {
+    color: var(--table-thead-color);
+    white-space: nowrap;
+}
+
+.collection-table tbody > .field-collection-item + .field-collection-item > td {
+    box-shadow: inset 0 1px 0 var(--table-cell-border-color);
+}
+
+.datagrid-panel .datagrid tbody {
+    box-shadow: none;
+}
+
+@media (min-width: 768px) {
+    .datagrid-panel .datagrid :is(th:has(.form-batch-checkbox-all), td.actions) {
+        inline-size: 1%;
+    }
+
+    .datagrid-panel .datagrid tbody > tr[data-id] > td,
+    .collection-table tbody > .field-collection-item > td {
+        padding: 14px 12px;
+    }
+}
+
+:is(
+    .datagrid-panel.is-striped .datagrid tbody > tr[data-id],
+    .collection-table.is-striped tbody > tr.field-collection-item
+):nth-child(even):not(.selected-row, :hover) > td {
+    background-color: color-mix(in srgb, var(--admin-bg) 55%, var(--admin-card));
+}
+
+@media (min-width: 992px) {
+    .collection-table tbody > .field-collection-item:hover > td {
+        background-color: var(--table-hover-cell-bg);
+    }
+}
+
+.datagrid-panel .list-pagination {
+    padding: 16px 0 0;
+    background: transparent;
+}
+
+.datagrid-panel :is(.page-item-previous, .page-item-next) .page-link {
+    border-color: var(--admin-border);
 }
 
 .dropdown-menu {

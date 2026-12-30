@@ -224,6 +224,16 @@ async function test() {
         await fill('CompanyEntity[code]', 'BR02');
         await fill('CompanyEntity[name]', 'Second Branch');
         await submit('button.action-saveAndReturn');
+        if (loginTheme === '/css/admin.css') {
+            await visit('/admin/company-entity?query=Branch&striped=0');
+            const tablePanel = page.locator('.datagrid-panel');
+            assert.equal(await tablePanel.locator('tbody tr[data-id]').count(), 2);
+            const rowBackgrounds = await tablePanel.locator('tbody tr[data-id] td:first-child').evaluateAll(cells =>
+                cells.map(cell => getComputedStyle(cell).backgroundColor)
+            );
+            assert.equal(await page.locator('.datagrid-panel.is-striped').count(), 1);
+            assert.equal(new Set(rowBackgrounds).size, 2);
+        }
         for (const locale of ['id', 'en']) {
             await visit('/admin/company-entity?_locale=' + locale + '&query=BR02');
             assert.match(await page.innerText('tbody'), /Second Branch/);
@@ -302,6 +312,13 @@ async function test() {
         await checkTheme();
         await field(0, 'active').uncheck();
         await addMembership('1', '2', '2', '2');
+        if (loginTheme === '/css/admin.css') {
+            assert.equal(await membershipHeaders.first().evaluate(header => getComputedStyle(header).textTransform), 'uppercase');
+            assert.notEqual(
+                await rows().nth(0).locator('td').first().evaluate(cell => getComputedStyle(cell).backgroundColor),
+                await rows().nth(1).locator('td').first().evaluate(cell => getComputedStyle(cell).backgroundColor)
+            );
+        }
         await addMembership('1', '1', '2', '10');
         await field(2, 'primary').check();
         await addMembership('2', '1', '2', '1');
@@ -458,7 +475,7 @@ async function test() {
         page = managerPage;
         await visit('/admin/user/2/edit?_locale=id');
         assert.match(await body(), /Keanggotaan/);
-        assert.match(await body(), /Prioritas/);
+        assert.match(await body(), /Prioritas/i);
         assert.match(await body(), /utama per entitas/);
         assert.ok(await field(3, 'primary').isChecked());
         await field(2, 'active').uncheck();
