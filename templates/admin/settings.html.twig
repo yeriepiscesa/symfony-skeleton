@@ -1,9 +1,14 @@
 {% extends '@EasyAdmin/page/content.html.twig' %}
 {% form_theme form with ['@EasyAdmin/crud/form_theme.html.twig'] only %}
 
+{% block body_class %}{{ parent() }} ea-edit{% endblock %}
 {% block content_title %}{{ 'Application Settings'|trans }}{% endblock %}
+{% block page_actions %}
+    <twig:ea:Button type="submit" color="primary" form="settings-form">{{ 'Save changes'|trans }}</twig:ea:Button>
+    <twig:ea:Button href="{{ path(ea().dashboardRouteName) }}" variant="ghost" icon="internal:xmark" role="link" aria-label="{{ 'action.close'|trans(domain: 'EasyAdminBundle') }}" />
+{% endblock %}
 {% block main %}
-    {{ form_start(form, {attr: {class: 'col-12 col-xl-9'}}) }}
+    {{ form_start(form, {attr: {id: 'settings-form', class: 'col-12 col-xl-9'}}) }}
         {{ form_errors(form) }}
         {{ form_row(form.application_name) }}
         {{ form_row(form.copyright) }}
@@ -30,6 +35,5 @@
             <div class="col-md-6">{{ form_row(form.date_format) }}</div>
         </div>
         <p class="text-muted" id="saved-formats">{{ 'Current display'|trans }} · {{ 'now'|date }} · {{ 1234.56|number_format }}</p>
-        <twig:ea:Button type="submit" color="primary">{{ 'Save changes'|trans }}</twig:ea:Button>
     {{ form_end(form) }}
 {% endblock %}

@@ -303,6 +303,15 @@ section.content-header {
     box-shadow: none;
 }
 
+@media (width < 992px) {
+    .page-content.ea-edit .content-header {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 999;
+        background: var(--body-bg);
+    }
+}
+
 section.content-header > .content-header-title > h1.title {
     color: var(--admin-text);
     font-size: clamp(1.15rem, 2vw, 1.75rem);
