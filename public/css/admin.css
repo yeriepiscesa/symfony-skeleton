@@ -138,6 +138,13 @@ body.ea {
     border-radius: 6px;
 }
 
+.ea-sidebar .ea-sidebar-item-label {
+    font-weight: 600;
+}
+.ea-sidebar .ea-sidebar-submenu-items .ea-sidebar-item-label {
+    font-weight: 500;
+}
+
 .ea-sidebar-item.has-submenu.is-active {
     background: transparent;
 }
