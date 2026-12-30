@@ -110,6 +110,8 @@ async function test() {
             await page.keyboard.press('Escape');
             await page.locator('.ea-layout-toggle-sidebar').click();
             await page.locator('body.ea-sidebar-width-compact').waitFor();
+            assert.ok(await sidebar.locator('.admin-brand-mark').isVisible());
+            assert.ok(!await sidebar.locator('.logo-compact').isVisible());
             assert.ok(await page.locator('.navbar-custom-menu .user-details').isVisible());
             await page.locator('.ea-layout-toggle-sidebar').click();
             await page.locator('body.ea-sidebar-width-normal').waitFor();

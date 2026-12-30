@@ -250,7 +250,7 @@ body.ea {
         overflow: hidden auto;
     }
 
-    .ea-sidebar-width-normal .ea-sidebar-logo .logo {
+    .ea-sidebar-logo .logo {
         padding-block-start: 24px;
     }
 
@@ -258,9 +258,28 @@ body.ea {
         display: none;
     }
 
+    .ea-sidebar-width-compact .ea-sidebar {
+        --sidebar-menu-icon-color: var(--admin-text);
+        padding-inline: 0;
+    }
+
     .ea-sidebar-width-compact .ea-sidebar-header {
         border-block-end: 0;
         margin-block-end: 0;
+        padding-inline: 0;
+    }
+
+    .ea-sidebar-width-compact .ea-sidebar-logo .logo-custom {
+        justify-content: center;
+    }
+
+    .ea-sidebar-width-compact .ea-sidebar-logo .logo-custom img {
+        inline-size: 48px;
+        block-size: 32px;
+    }
+
+    .ea-sidebar-width-compact .ea-sidebar-logo :is(.logo-compact, .admin-brand-name) {
+        display: none;
     }
 
     .ea-sidebar-width-compact .ea-sidebar .ea-sidebar-group-items > .ea-sidebar-item > .ea-sidebar-item-link {
