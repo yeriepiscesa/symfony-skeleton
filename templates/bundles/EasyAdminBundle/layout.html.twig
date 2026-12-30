@@ -1,0 +1,23 @@
+{% extends '@!EasyAdmin/layout.html.twig' %}
+
+{% block sidebar_footer %}
+    {% if ea.user %}
+        <twig:ea:ActionMenu class="sidebar-account user-menu-wrapper dropup {{ is_granted(impersonator_permission) ? 'user-is-impersonated' }}">
+            <twig:ea:ActionMenu:Button class="user-details" withoutDropdownToggleMarker aria-label="{{ user_menu_button_label }}">
+                {% if ea.userMenu.avatarUrl %}
+                    {{ user_menu_avatar }}
+                {% else %}
+                    <span class="user-avatar" aria-hidden="true">{{ user_menu_button_label|split(' ')|filter(word => word is not empty)|slice(0, 2)|map(word => word|slice(0, 1))|join|upper }}</span>
+                {% endif %}
+                <span class="sidebar-account-text">
+                    <span class="sidebar-account-name">{{ user_menu_button_label }}</span>
+                    <span class="sidebar-account-identifier">{{ ea.user.userIdentifier }}</span>
+                </span>
+                <twig:ea:Icon name="internal:chevron-right" class="sidebar-account-chevron" />
+            </twig:ea:ActionMenu:Button>
+            <twig:ea:ActionMenu:Overlay>
+                {{ user_menu_dropdown }}
+            </twig:ea:ActionMenu:Overlay>
+        </twig:ea:ActionMenu>
+    {% endif %}
+{% endblock %}

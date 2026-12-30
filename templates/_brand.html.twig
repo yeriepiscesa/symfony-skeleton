@@ -1,1 +1,6 @@
-{% if settings.logo %}<img src="{{ asset('uploads/logos/' ~ settings.logo) }}" alt="" class="me-2" style="max-width: 72px; max-height: 32px">{% endif %}{{ settings.application_name }}
+{% if settings.logo %}
+    <img src="{{ asset('uploads/logos/' ~ settings.logo) }}" alt="" style="max-width: 72px; max-height: 32px">
+{% else %}
+    <span class="admin-brand-mark" aria-hidden="true" data-initial="{{ settings.application_name|slice(0, 1)|upper }}"></span>
+{% endif %}
+<span class="admin-brand-name">{{ settings.application_name }}</span>

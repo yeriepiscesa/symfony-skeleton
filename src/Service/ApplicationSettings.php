@@ -13,6 +13,7 @@ final class ApplicationSettings implements ResetInterface
 {
     public const LANGUAGES = ['en' => 'English', 'id' => 'Bahasa Indonesia'];
     public const DATES = ['dd/MM/yyyy' => 'd/m/Y', 'MM/dd/yyyy' => 'm/d/Y', 'yyyy-MM-dd' => 'Y-m-d', 'dd-MM-yyyy' => 'd-m-Y'];
+    public const SIDEBAR_WIDTH_PATTERN = '/\A(?:[23][0-9]{2}|400)\z/';
     public const NUMBERS = [
         '1,234.56' => ['.', ','],
         '1.234,56' => [',', '.'],
@@ -24,6 +25,7 @@ final class ApplicationSettings implements ResetInterface
         'favicon' => '',
         'login_image' => '',
         'copyright' => '',
+        'sidebar_width' => '',
         'timezone' => 'Asia/Jakarta',
         'number_format' => '1,234.56',
         'default_language' => 'en',

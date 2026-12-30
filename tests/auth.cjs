@@ -82,9 +82,39 @@ async function test() {
         assert.ok((await page.context().cookies()).some(cookie => cookie.name === 'REMEMBERME'));
         assert.match(await body(), /Dasbor Aplikasi/);
         assert.match(await body(), /Manajemen Pengguna/);
+        const sidebar = page.locator('.ea-sidebar');
+        const sidebarWidth = () => sidebar.evaluate(element => Math.round(element.getBoundingClientRect().width));
+        const checkSidebarOverflow = () => sidebar.locator('#main-menu').evaluate(menu => menu.scrollWidth === menu.clientWidth);
+        const activeSidebarPath = () => sidebar.locator('[aria-current="page"]').evaluate(link => link.pathname);
+        assert.equal(await sidebarWidth(), 230);
+        assert.equal(await activeSidebarPath(), '/admin');
+        if (loginTheme === '/css/admin.css') {
+            const account = sidebar.getByRole('button', { name: 'Test Manager' });
+            const profileLink = sidebar.getByRole('link', { name: 'Profil saya' });
+            await account.click();
+            await profileLink.waitFor();
+            await page.keyboard.press('Escape');
+            await page.locator('.ea-layout-toggle-sidebar').click();
+            await page.locator('body.ea-sidebar-width-compact').waitFor();
+            assert.ok(await page.locator('.navbar-custom-menu .user-details').isVisible());
+            await page.locator('.ea-layout-toggle-sidebar').click();
+            await page.locator('body.ea-sidebar-width-normal').waitFor();
+
+            await page.setViewportSize({ width: 390, height: 740 });
+            await page.locator('#navigation-toggler').click();
+            await account.click();
+            await profileLink.waitFor();
+            await page.keyboard.press('Escape');
+            await profileLink.waitFor({ state: 'hidden' });
+            await page.keyboard.press('Escape');
+            await page.locator('body.ea-mobile-sidebar-visible').waitFor({ state: 'detached' });
+            await page.setViewportSize({ width: 1440, height: 900 });
+        }
         await page.getByRole('button', { name: 'Aplikasi', exact: true }).click();
         await submit('a[href$="/admin/company-entity"]');
         assert.match(await body(), /Entitas Perusahaan/);
+        assert.equal(await activeSidebarPath(), '/admin/company-entity');
+        assert.equal(await sidebar.getByRole('button', { name: 'Aplikasi', exact: true }).getAttribute('aria-expanded'), 'true');
         await visit('/admin/profile');
         assert.match(await body(), /Profil saya/);
         await checkTheme();
@@ -93,6 +123,10 @@ async function test() {
         assert.match(await body(), /User Management/);
         await page.getByRole('button', { name: 'Application', exact: true }).click();
         assert.equal(await page.innerText('a[href$="/admin/company-entity"]'), 'Entity');
+        await sidebar.locator('.ea-sidebar-item.is-expanded > .ea-sidebar-item-link').last().evaluate(async link => {
+            await Promise.all(link.closest('li').getAnimations({ subtree: true }).map(animation => animation.finished));
+        });
+        assert.ok(await checkSidebarOverflow());
         const jakartaLogin = (await body()).match(/(\d{2})\/(\d{2})\/(\d{4}) (\d{2}:\d{2})/);
         assert.ok(jakartaLogin);
         const [, day, month, year, time] = jakartaLogin;
@@ -108,6 +142,7 @@ async function test() {
         assert.ok(await page.locator('#main .invalid-feedback').count());
         const appName = 'SIM & Co <Demo>';
         await fill('form[application_name]', appName);
+        await fill('form[sidebar_width]', '300');
         await page.selectOption('#form_timezone', 'UTC');
         await page.selectOption('#form_default_language', 'id');
         await page.selectOption('#form_number_format', '1.234,56');
@@ -118,6 +153,8 @@ async function test() {
         assert.match(await body(), /Application settings saved/);
         assert.match(await page.innerText('#saved-formats'), /\d{4}-\d{2}-\d{2} · 1\.234,56/);
         assert.equal(await page.inputValue('#form_timezone'), 'UTC');
+        assert.equal(await page.inputValue('#form_sidebar_width'), '300');
+        assert.equal(await sidebarWidth(), 300);
         assert.equal((await page.innerText('#header-logo')).trim(), appName);
         const guest = await browser.newPage({ baseURL });
         await guest.goto('/login');
@@ -127,15 +164,19 @@ async function test() {
         await guest.close();
         await visit('/admin/user');
         assert.ok((await body()).includes(utcLogin));
+        assert.equal(await sidebarWidth(), 300);
+        assert.ok(await checkSidebarOverflow());
         await visit('/admin');
         assert.equal(await page.title(), 'Application Dashboard');
         assert.equal((await page.innerText('#header-logo')).trim(), appName);
         await visit('/admin/settings');
         await checkTheme();
         await page.check('#form_remove_logo');
+        await fill('form[sidebar_width]', '');
         await page.selectOption('#form_default_language', 'en');
         await saveSettings();
         assert.equal(await page.locator('#header-logo img').count(), 0);
+        assert.equal(await sidebarWidth(), 230);
         await visit('/admin/user/1/edit', 403);
         const masters = [
             ['CompanyEntity', 'company-entity', 'Branch', 1],

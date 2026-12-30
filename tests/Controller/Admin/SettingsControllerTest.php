@@ -46,6 +46,17 @@ final class SettingsControllerTest extends ControllerTestCase
         self::assertSelectorTextSame('.auth-copyright', '© 2026 SIM');
     }
 
+    public function testSidebarWidthRejectsInvalidInput(): void
+    {
+        $this->client->loginUser($this->createUser(superadmin: true));
+        foreach (['199', '401', '300.5', '300px'] as $width) {
+            $this->client->request('GET', '/admin/settings?_locale=id');
+            $this->client->submitForm('Simpan perubahan', ['form[sidebar_width]' => $width]);
+            self::assertResponseIsUnprocessable();
+            self::assertSelectorTextContains('.invalid-feedback', 'Masukkan bilangan bulat antara 200 dan 400.');
+        }
+    }
+
     public function testLoginImageCanBeUploadedAndShownOnTheSignInPage(): void
     {
         $this->client->loginUser($this->createUser(superadmin: true));

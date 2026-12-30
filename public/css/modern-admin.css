@@ -53,6 +53,10 @@
     --dropdown-border-color: var(--sidebar-border-color);
 }
 
+.ea-sidebar-footer:has(.sidebar-account) {
+    display: none;
+}
+
 .ea-sidebar-logo a,
 .login-wrapper .logo {
     font-size: var(--font-size-xxl);

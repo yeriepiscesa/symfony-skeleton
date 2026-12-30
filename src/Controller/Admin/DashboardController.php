@@ -47,7 +47,13 @@ final class DashboardController extends AbstractDashboardController
 
     public function configureAssets(): Assets
     {
-        return parent::configureAssets()->addCssFile($this->adminStylesheet);
+        $assets = parent::configureAssets()->addCssFile($this->adminStylesheet);
+        $sidebarWidth = $this->settings->values()['sidebar_width'];
+        if (preg_match(ApplicationSettings::SIDEBAR_WIDTH_PATTERN, $sidebarWidth)) {
+            $assets->addHtmlContentToHead(sprintf('<style>body.ea { --sidebar-max-width: %dpx; }</style>', (int) $sidebarWidth));
+        }
+
+        return $assets;
     }
 
     public function configureCrud(): Crud

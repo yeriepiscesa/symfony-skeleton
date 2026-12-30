@@ -35,6 +35,8 @@ You cannot revoke your own superadmin access.: Anda tidak dapat mencabut akses s
 Active roles: Peran aktif
 Application Settings: Pengaturan Aplikasi
 Application name: Nama aplikasi
+Sidebar width (px): Lebar sidebar (px)
+Enter 200–400 px or leave blank to use the EasyAdmin default.: Masukkan 200–400 px atau kosongkan untuk memakai lebar bawaan EasyAdmin.
 Copyright info: Info hak cipta
 Shown on the sign-in page. Leave blank to hide it.: Ditampilkan di halaman masuk. Kosongkan untuk menyembunyikannya.
 Show: Tampilkan

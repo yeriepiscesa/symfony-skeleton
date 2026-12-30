@@ -38,6 +38,17 @@ final class SettingsController extends AbstractController
                 'help' => 'Shown on the sign-in page. Leave blank to hide it.',
                 'constraints' => [new Assert\Length(max: 160)],
             ])
+            ->add('sidebar_width', TextType::class, [
+                'label' => 'Sidebar width (px)',
+                'required' => false,
+                'empty_data' => '',
+                'attr' => ['inputmode' => 'numeric'],
+                'help' => 'Enter 200–400 px or leave blank to use the EasyAdmin default.',
+                'constraints' => [new Assert\Regex(
+                    pattern: ApplicationSettings::SIDEBAR_WIDTH_PATTERN,
+                    message: 'Enter a whole number between 200 and 400.',
+                )],
+            ])
             ->add('logo', FileType::class, [
                 'label' => 'Logo', 'required' => false, 'mapped' => false,
                 'help' => 'PNG, JPEG or WebP. Maximum 1 MB and 2048 × 2048 pixels.',
