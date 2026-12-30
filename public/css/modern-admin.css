@@ -1,3 +1,7 @@
+.action-filters .action-filters-reset {
+    margin-inline-start: 8px;
+}
+
 /* The standalone login page doesn't receive the dashboard's Theme. */
 :root:has(.page-login) {
     color-scheme: light;

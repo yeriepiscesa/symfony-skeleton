@@ -319,6 +319,10 @@ section.content-header {
     box-shadow: none;
 }
 
+.action-filters .action-filters-reset {
+    margin-inline-start: 8px;
+}
+
 @media (min-width: 768px) {
     :is(.ea-new, .ea-edit) .content-header {
         align-items: center;
