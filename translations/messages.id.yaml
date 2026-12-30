@@ -1,4 +1,11 @@
 Application Dashboard: Dasbor Aplikasi
+View an overview of the application.: Lihat ringkasan aplikasi.
+Manage user accounts and memberships.: Kelola akun pengguna dan keanggotaannya.
+Manage user groups and their details.: Kelola grup pengguna dan rinciannya.
+Manage user roles and their access settings.: Kelola peran pengguna dan pengaturan aksesnya.
+Manage company entities and their details.: Kelola entitas perusahaan dan rinciannya.
+Configure the application appearance and defaults.: Atur tampilan dan pengaturan bawaan aplikasi.
+Manage your personal details and password.: Kelola data pribadi dan kata sandi Anda.
 Username or email: Nama pengguna atau email
 Username: Nama pengguna
 Email: Email

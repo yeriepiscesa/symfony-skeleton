@@ -89,6 +89,7 @@ async function test() {
         assert.ok((await page.context().cookies()).some(cookie => cookie.name === 'REMEMBERME'));
         assert.match(await body(), /Dasbor Aplikasi/);
         assert.match(await body(), /Manajemen Pengguna/);
+        assert.equal(await page.locator('.content-header-title p').innerText(), 'Lihat ringkasan aplikasi.');
         const sidebar = page.locator('.ea-sidebar');
         const sidebarWidth = () => sidebar.evaluate(element => Math.round(element.getBoundingClientRect().width));
         const checkSidebarOverflow = () => sidebar.locator('#main-menu').evaluate(menu => menu.scrollWidth === menu.clientWidth);
@@ -144,6 +145,7 @@ async function test() {
         await assertTwoColumns('#form_newPassword_first', '#form_newPassword_second');
         await checkTheme();
         await visit('/admin/user?_locale=en');
+        assert.equal(await page.locator('.content-header-title p').innerText(), 'Manage user accounts and memberships.');
         assert.match(await body(), /Test\s+Manager/);
         assert.match(await body(), /User Management/);
         await page.getByRole('button', { name: 'Application', exact: true }).click();
@@ -226,6 +228,7 @@ async function test() {
             assert.match(await page.locator('#flash-messages').innerText(), new RegExp(model.replace(/([a-z])([A-Z])/g, '$1 $2') + ' updated'));
         }
         await visit('/admin/user-role/new?_locale=id');
+        assert.equal(await page.locator('.content-header-title p').innerText(), 'Kelola peran pengguna dan pengaturan aksesnya.');
         assert.ok(await page.getByRole('button', { name: 'Kembali ke daftar', exact: true }).isVisible());
         await visit('/admin/user-role/1/edit?_locale=en');
         assert.ok(await page.isDisabled('#UserRole_superadmin'));
@@ -233,7 +236,7 @@ async function test() {
         assert.ok(await backToRoles.locator('.fa-arrow-left').isVisible());
         assert.match(await backToRoles.getAttribute('class'), /\bbtn-outline\b/);
         if (loginTheme === '/css/admin.css') {
-            const title = await page.locator('.content-header h1.title').boundingBox();
+            const title = await page.locator('.content-header-title').boundingBox();
             const back = await backToRoles.boundingBox();
             assert.ok(Math.abs(title.y + title.height / 2 - back.y - back.height / 2) < 1);
         }
