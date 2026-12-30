@@ -298,6 +298,15 @@ body.ea {
     border-block-end: 1px solid var(--admin-border);
 }
 
+.content-search .form-widget,
+.content-search input.form-control[type="search"] {
+    background-color: transparent;
+}
+
+.content-search .form-widget:focus-within {
+    box-shadow: none;
+}
+
 section.content-header {
     margin-block-end: 8px;
     box-shadow: none;
