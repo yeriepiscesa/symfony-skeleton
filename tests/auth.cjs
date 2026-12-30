@@ -280,8 +280,21 @@ async function test() {
         for (const id of ['newPassword_first', 'newPassword_second']) {
             assert.equal(await userFieldWidth(id), usernameWidth);
         }
-        assert.equal(await page.getByRole('table', { name: 'Memberships' }).getByRole('columnheader').count(), 7);
+        const membershipTable = page.getByRole('table', { name: 'Memberships' });
+        const membershipHeaders = membershipTable.getByRole('columnheader');
+        assert.equal(await membershipHeaders.count(), 7);
+        assert.ok(await membershipHeaders.first().evaluate(header => parseFloat(getComputedStyle(header).paddingTop) >= 8));
         await addMembership('1', '1', '1', '5');
+        if (loginTheme === '/css/admin.css') {
+            const checkboxes = page.locator('#User_active, .field-collection-item input[type="checkbox"]');
+            assert.ok(await checkboxes.evaluateAll(inputs => inputs.every(input => {
+                const { width, height } = input.getBoundingClientRect();
+                return width === height && height <= 20 && (!input.checked || getComputedStyle(input).backgroundImage !== 'none');
+            })));
+            assert.ok(await membershipTable.locator('select').evaluateAll(selects => selects.every(select =>
+                getComputedStyle(select).backgroundImage !== 'none'
+            )));
+        }
         await checkTheme();
         await field(0, 'active').uncheck();
         await addMembership('1', '2', '2', '2');
