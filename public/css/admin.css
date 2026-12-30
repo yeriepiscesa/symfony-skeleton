@@ -311,7 +311,7 @@ section.content-header > .content-header-title > h1.title {
 }
 
 .content-panel,
-.form-fieldset,
+.form-fieldset:not(.form-fieldset-no-header),
 .datagrid,
 .content-body .field-form_panel,
 .content-body > form:not(:has(.form-fieldset:not(.form-fieldset-no-header))) {
@@ -336,10 +336,6 @@ section.content-header > .content-header-title > h1.title {
 
 .content-panel-header {
     border-block-end-color: var(--admin-border);
-}
-
-.form-fieldset {
-    padding: 6px;
 }
 
 .form-fieldset:not(.form-fieldset-no-header) {
