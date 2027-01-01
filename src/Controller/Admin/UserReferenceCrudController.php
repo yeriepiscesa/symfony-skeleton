@@ -6,6 +6,7 @@ use App\Entity\UserReference;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
+use EasyCorp\Bundle\EasyAdminBundle\Field\FormField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 
 /**
@@ -31,6 +32,8 @@ abstract class UserReferenceCrudController extends AbstractCrudController
 
     public function configureFields(string $pageName): iterable
     {
+        yield FormField::addColumn(6);
+        yield FormField::addFieldset(static::LABEL);
         yield TextField::new('code', 'Code')->setRequired(true);
         yield TextField::new('name', 'Name')->setRequired(true);
     }
