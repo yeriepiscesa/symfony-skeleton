@@ -319,6 +319,48 @@ section.content-header {
     box-shadow: none;
 }
 
+/* Full-bleed page header (outside article): slightly wider than the content card below. */
+.content-page-header {
+    margin-inline: calc(-1 * var(--content-padding-left)) calc(-1 * var(--content-padding-right));
+    padding-inline: var(--content-padding-left) var(--content-padding-right);
+}
+
+@media (min-width: 992px) {
+    .content-page-header {
+        margin-inline: calc(-1 * var(--lg-content-padding-left)) calc(-1 * var(--lg-content-padding-right));
+        padding-inline: var(--lg-content-padding-left) var(--lg-content-padding-right);
+    }
+
+    .content-page-header section.content-header {
+        padding-block-start: 20px;
+        padding-block-end: 0;
+    }
+}
+
+body:is(.ea-new, .ea-edit) .content-page-header {
+    position: sticky;
+    inset-block-start: 0;
+    /* Below .content-top (1001) so settings/user dropdowns stay on top. */
+    z-index: 900;
+    background-color: var(--body-bg);
+    padding-block-end: 8px;
+    margin-block-end: 0;
+    box-shadow: 0 6px 0 var(--body-bg);
+}
+
+body:is(.ea-new, .ea-edit) .content-page-header section.content-header {
+    position: static;
+    inset-block-start: auto;
+    z-index: auto;
+    margin-block-end: 0;
+    box-shadow: none;
+    background-color: transparent;
+}
+
+body:is(.ea-new, .ea-edit) article.content {
+    margin-block-start: 0;
+}
+
 .action-filters .action-filters-reset {
     margin-inline-start: 8px;
 }
@@ -333,33 +375,51 @@ section.content-header {
     }
 }
 
-body.ea .content-wrapper #flash-messages {
-    padding-inline: 0;
-    padding-block-start: 20px;
+body.ea .alert {
+    --bs-alert-border-radius: var(--admin-radius);
+}
+
+.flash-toast-container {
+    position: fixed;
+    z-index: 1100;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    inset-block-end: 16px;
+    inset-inline-end: 16px;
+    inline-size: min(24rem, calc(100vw - 32px));
+    padding: 0;
+    margin: 0;
     background: transparent;
-}
-
-body.ea .content-wrapper #flash-messages .alert {
-    margin-block: 0;
-}
-
-body.ea .content-wrapper:has(#flash-messages) .content-header {
-    padding-block-start: 16px;
+    pointer-events: none;
 }
 
 @media (min-width: 992px) {
-    body.ea .content-wrapper #flash-messages {
-        padding-block-start: 24px;
-        background: transparent;
+    body.ea .flash-toast-container {
+        inset-block-end: 24px;
+        inset-inline-end: max(16px, var(--lg-content-padding-right, 32px));
     }
 }
 
-@media (width < 992px) {
-    .page-content.ea-edit .content-header {
-        position: sticky;
-        inset-block-start: 0;
-        z-index: 999;
-        background: var(--body-bg);
+.flash-toast-container .ea-flash-toast {
+    pointer-events: auto;
+    animation: ea-flash-toast-in 220ms ease-out;
+}
+
+.flash-toast-container .alert {
+    margin: 0;
+    box-shadow: var(--admin-shadow);
+}
+
+@keyframes ea-flash-toast-in {
+    from {
+        opacity: 0;
+        transform: translateY(0.5rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
@@ -472,12 +532,22 @@ select.form-select:focus,
 }
 
 .btn {
-    padding: 0.55rem 0.9rem;
     border-radius: var(--admin-radius);
     cursor: pointer;
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 0;
+}
+
+/* Keep EasyAdmin page actions on one control height (global padding broke primary vs outline). */
+body.ea .content-header .page-actions .btn {
+    min-block-size: var(--button-height, var(--ea-control-height));
+    padding-block: var(--button-padding-y, var(--button-padding-y-md));
+    padding-inline: var(--button-padding-x, var(--button-padding-x-md));
+}
+
+body.ea .content-header .page-actions form {
+    display: flex;
 }
 
 .btn-primary,
@@ -606,8 +676,10 @@ body.page-login.ea-light-scheme {
     place-items: unset;
 }
 
-body.page-login #flash-messages {
-    position: static;
+body.page-login .flash-toast-container {
+    inset-block-end: 16px;
+    inset-inline-end: 16px;
+    inset-inline-start: auto;
 }
 
 .auth-shell {
@@ -791,6 +863,7 @@ body.page-login #flash-messages {
 
 .auth-card .alert {
     margin-block-end: 16px;
+    --bs-alert-border-radius: var(--admin-radius);
 }
 
 .auth-card .form-group {

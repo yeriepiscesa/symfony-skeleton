@@ -1,10 +1,46 @@
 {% extends '@!EasyAdmin/layout.html.twig' %}
 
-{% block flash_messages %}{% endblock %}
-
-{% block content_header_wrapper %}
+{% block flash_messages %}
     {{ include(ea().templatePath('flash_messages')) }}
-    {{ parent() }}
+{% endblock %}
+
+{% block content %}
+    {% set crud_help_message = ea.crud.helpMessage ?? null %}
+    {% set has_help_message = crud_help_message is ea_is_not_empty %}
+    <header class="content-page-header">
+        <section class="content-header">
+            {{ block('content_header') }}
+        </section>
+
+        {% block content_help %}
+            {% if has_help_message %}
+                <div class="content-help" data-ea-content-help data-state="collapsed">
+                    <div class="content-help-message" id="content-help-message" tabindex="-1">{{ crud_help_message|trans|raw }}</div>
+                    <button type="button" class="content-help-expander" hidden aria-expanded="false" aria-controls="content-help-message" aria-label="{{ 'action.show_help'|trans(domain: 'EasyAdminBundle') }}" title="{{ 'action.show_help'|trans(domain: 'EasyAdminBundle') }}">
+                        <twig:ea:Icon name="internal:dots-horizontal" />
+                    </button>
+                </div>
+            {% endif %}
+        {% endblock %}
+    </header>
+
+    <article class="content">
+        <section id="main" class="content-body">
+            {% block main %}{% endblock %}
+        </section>
+
+        {% block content_footer_wrapper %}
+            {% if block('content_footer') is not empty %}
+                <section class="content-footer">
+                    {% block content_footer %}{% endblock %}
+                </section>
+            {% endif %}
+        {% endblock %}
+    </article>
+{% endblock %}
+
+{% block page_actions_wrapper %}
+    <div class="page-actions">{% block page_actions %}{% endblock %}</div>
 {% endblock %}
 
 {% block content_header %}
@@ -31,6 +67,15 @@
         {% if description %}<p class="text-muted mb-0">{{ description|trans }}</p>{% endif %}
     </div>
     {{ block('page_actions_wrapper') }}
+{% endblock %}
+
+{% block body_javascript %}
+    {{ parent() }}
+    {% guard function csp_nonce %}
+        <script src="{{ asset('js/flash-toasts.js') }}" nonce="{{ csp_nonce('script') }}"></script>
+    {% else %}
+        <script src="{{ asset('js/flash-toasts.js') }}"></script>
+    {% endguard %}
 {% endblock %}
 
 {% block sidebar_footer %}
