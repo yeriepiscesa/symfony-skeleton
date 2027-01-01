@@ -476,6 +476,12 @@ section.content-header > .content-header-title > h1.title {
 .form-fieldset:not(.form-fieldset-no-header) > fieldset > .form-fieldset-body {
     border: 0;
     border-radius: 0;
+    /* EasyAdmin default is padding-block-end: 0 on the body; match top inset on our card fieldsets. */
+    padding-block-end: var(--form-fieldset-spacing);
+}
+
+.form-fieldset:not(.form-fieldset-no-header) > fieldset > .form-fieldset-body > .row > *:last-child .form-group {
+    padding-block-end: 0;
 }
 
 .form-control:not(.ts-wrapper, .ea-input-group > *),
