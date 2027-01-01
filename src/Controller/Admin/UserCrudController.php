@@ -75,6 +75,7 @@ final class UserCrudController extends AbstractCrudController
 
     public function configureFields(string $pageName): iterable
     {
+        yield FormField::addColumn(6);
         yield FormField::addFieldset('User Data');
         yield TextField::new('username', 'Username')->setRequired(true);
         yield TextField::new('firstName', 'First name')->setRequired(true)->setColumns('col-md-6');
@@ -83,13 +84,14 @@ final class UserCrudController extends AbstractCrudController
         yield BooleanField::new('active', 'Active')->renderAsSwitch(false);
         yield ArrayField::new('activeUserRoles', 'Active roles')->onlyOnIndex();
         yield DateTimeField::new('lastLoginAt', 'Last login')->onlyOnIndex();
+
         $new = Crud::PAGE_NEW === $pageName;
         yield Field::new('newPassword', 'New password')->onlyOnForms()
             ->setFormType(NewPasswordType::class)->setRequired($new)
-            ->setColumns(12)
             ->setFormTypeOption('constraints', NewPasswordType::constraints($new))
             ->setFormTypeOption('help', $new ? 'Use at least 12 characters.' : 'Leave blank to keep the current password.');
 
+        yield FormField::addColumn(12);
         yield FormField::addFieldset('Memberships');
         yield CollectionField::new('memberships', 'Memberships')
             ->setEntryType(MembershipType::class)
