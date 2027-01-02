@@ -72,6 +72,8 @@ final class DashboardController extends AbstractDashboardController
     public function configureMenuItems(): iterable
     {
         yield from parent::configureMenuItems();
+        
+        yield MenuItem::section('Administration');
         yield MenuItem::subMenu('User Management', 'internal:user')
             ->setPermission('ROLE_SUPERADMIN')
             ->setSubItems([
