@@ -8,6 +8,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\FileType;
+use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\TimezoneType;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -37,6 +38,17 @@ final class SettingsController extends AbstractController
                 'empty_data' => '',
                 'help' => 'Shown on the sign-in page. Leave blank to hide it.',
                 'constraints' => [new Assert\Length(max: 160)],
+            ])
+            ->add('flash_toast_autohide_seconds', IntegerType::class, [
+                'label' => 'Flash message duration (seconds)',
+                'help' => 'How long notification toasts stay visible before closing automatically. Enter 0 to keep them open until dismissed.',
+                'attr' => ['min' => 0, 'max' => 300, 'inputmode' => 'numeric'],
+                'constraints' => [new Assert\NotNull(), new Assert\Range(min: 0, max: 300)],
+            ])
+            ->add('flash_toast_position', ChoiceType::class, [
+                'label' => 'Flash message position',
+                'choices' => array_flip(ApplicationSettings::FLASH_TOAST_POSITIONS),
+                'constraints' => [new Assert\NotBlank(), new Assert\Choice(choices: array_keys(ApplicationSettings::FLASH_TOAST_POSITIONS))],
             ])
             ->add('sidebar_width', TextType::class, [
                 'label' => 'Sidebar width (px)',
@@ -114,6 +126,9 @@ final class SettingsController extends AbstractController
             foreach ($data as $key => $value) {
                 if ('copyright' === $key && null === $value) {
                     $value = '';
+                }
+                if (is_int($value)) {
+                    $value = (string) $value;
                 }
                 if (!is_string($key) || !is_string($value)) {
                     throw new \UnexpectedValueException('Expected a string setting name and value.');

@@ -20,8 +20,12 @@ final class SettingsControllerTest extends ControllerTestCase
     public function testSettingsAreValidatedAndAppliedAcrossPages(): void
     {
         $this->client->loginUser($this->createUser(superadmin: true));
-        $this->client->request('GET', '/admin/settings');
+        $crawler = $this->client->request('GET', '/admin/settings');
         self::assertInputValueSame('form[application_name]', 'SIM');
+        self::assertInputValueSame('form[flash_toast_autohide_seconds]', '6');
+        $toastPosition = $crawler->filter('select[name="form[flash_toast_position]"]');
+        self::assertGreaterThan(0, $toastPosition->count());
+        self::assertSame('bottom-right', $toastPosition->filter('option[selected]')->attr('value'));
         self::assertSelectorExists('#form_login_image');
         self::assertSelectorExists('#form_copyright');
         $this->client->submitForm('Save changes', ['form[application_name]' => '']);

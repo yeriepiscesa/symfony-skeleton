@@ -18,11 +18,16 @@ final class LocaleListener
     public function __invoke(RequestEvent $event): void
     {
         $request = $event->getRequest();
-        if (!$event->isMainRequest() || !$request->hasSession()) {
+        if (!$event->isMainRequest()) {
             return;
         }
 
         $settings = $this->settings->values();
+        $this->twig->addGlobal('application_settings', $settings);
+
+        if (!$request->hasSession()) {
+            return;
+        }
         $locale = $request->query->getString('_locale');
         if (isset(ApplicationSettings::LANGUAGES[$locale])) {
             $request->getSession()->set('_locale', $locale);

@@ -11,6 +11,10 @@
         {{ form_errors(form) }}
         {{ form_row(form.application_name) }}
         {{ form_row(form.copyright) }}
+        <div class="row">
+            <div class="col-md-6">{{ form_row(form.flash_toast_autohide_seconds) }}</div>
+            <div class="col-md-6">{{ form_row(form.flash_toast_position) }}</div>
+        </div>
         {{ form_row(form.sidebar_width) }}
         {% if logo %}
             <img src="{{ asset('uploads/logos/' ~ logo) }}" alt="{{ 'Current logo'|trans }}" class="mb-2" style="max-width: 160px; max-height: 64px">

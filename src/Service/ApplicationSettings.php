@@ -19,6 +19,10 @@ final class ApplicationSettings implements ResetInterface
         '1.234,56' => [',', '.'],
         '1 234,56' => [',', ' '],
     ];
+    public const FLASH_TOAST_POSITIONS = [
+        'bottom-right' => 'Bottom right',
+        'top-right' => 'Top right',
+    ];
     private const DEFAULTS = [
         'application_name' => 'SIM',
         'logo' => '',
@@ -30,6 +34,8 @@ final class ApplicationSettings implements ResetInterface
         'number_format' => '1,234.56',
         'default_language' => 'en',
         'date_format' => 'dd/MM/yyyy',
+        'flash_toast_autohide_seconds' => '6',
+        'flash_toast_position' => 'bottom-right',
     ];
     private const IMAGE_MIME_TYPES = [
         'image/png' => 'png',

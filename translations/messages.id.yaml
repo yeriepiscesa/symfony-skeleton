@@ -50,6 +50,11 @@ Sidebar width (px): Lebar sidebar (px)
 Enter 200–400 px or leave blank to use the EasyAdmin default.: Masukkan 200–400 px atau kosongkan untuk memakai lebar bawaan EasyAdmin.
 Copyright info: Info hak cipta
 Shown on the sign-in page. Leave blank to hide it.: Ditampilkan di halaman masuk. Kosongkan untuk menyembunyikannya.
+Flash message duration (seconds): Durasi notifikasi (detik)
+How long notification toasts stay visible before closing automatically. Enter 0 to keep them open until dismissed.: Lama toast notifikasi tampil sebelum tertutup otomatis. Isi 0 agar tetap terbuka sampai ditutup manual.
+Flash message position: Posisi notifikasi
+Bottom right: Kanan bawah
+Top right: Kanan atas
 Show: Tampilkan
 Hide: Sembunyikan
 Logo: Logo
