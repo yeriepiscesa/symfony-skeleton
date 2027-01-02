@@ -3,8 +3,14 @@
 
 {% set flash_messages = app.flashes %}
 
+{% set flash_autohide_seconds = application_settings.flash_toast_autohide_seconds|default('6') %}
+{% set flash_position = application_settings.flash_toast_position|default('bottom-right') %}
+{% if flash_position not in constant('App\\Service\\ApplicationSettings::FLASH_TOAST_POSITIONS')|keys %}
+    {% set flash_position = 'bottom-right' %}
+{% endif %}
+
 {% if flash_messages|length > 0 %}
-    <div id="flash-messages" class="flash-toast-container" aria-live="polite" aria-atomic="true">
+    <div id="flash-messages" class="flash-toast-container flash-toast-container--{{ flash_position }}" aria-live="polite" aria-atomic="true" data-autohide-seconds="{{ flash_autohide_seconds }}">
         {% for label, messages in flash_messages %}
             {% for message in messages %}
                 {% if message is iterable %}

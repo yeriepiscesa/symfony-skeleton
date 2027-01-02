@@ -1,3 +1,15 @@
+/* Utilities */
+.no-padding-bottom { padding-bottom: 0 !important; }
+.no-padding-top { padding-top: 0 !important; }
+.no-padding { padding: 0 !important; }
+.no-margin-bottom { margin-bottom: 0 !important; }
+.no-margin-top { margin-top: 0 !important; }
+.no-margin { margin: 0 !important; }
+.no-border-bottom { border-bottom: 0 !important; }
+.no-border-top { border-top: 0 !important; }
+.no-border { border: 0 !important; }
+.no-border-radius { border-radius: 0 !important; }
+
 /* Adminator-inspired theme. Accent color comes from --ea-primary. */
 :root,
 .ea-dark-scheme {
@@ -385,7 +397,6 @@ body.ea .alert {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    inset-block-end: 16px;
     inset-inline-end: 16px;
     inline-size: min(24rem, calc(100vw - 32px));
     padding: 0;
@@ -394,32 +405,142 @@ body.ea .alert {
     pointer-events: none;
 }
 
+.flash-toast-container--bottom-right {
+    inset-block-end: 16px;
+    inset-block-start: auto;
+}
+
+.flash-toast-container--top-right {
+    inset-block-start: 16px;
+    inset-block-end: auto;
+}
+
 @media (min-width: 992px) {
-    body.ea .flash-toast-container {
+    body.ea .flash-toast-container--bottom-right {
         inset-block-end: 24px;
+        inset-inline-end: max(16px, var(--lg-content-padding-right, 32px));
+    }
+
+    body.ea .flash-toast-container--top-right {
+        inset-block-start: 16px;
         inset-inline-end: max(16px, var(--lg-content-padding-right, 32px));
     }
 }
 
 .flash-toast-container .ea-flash-toast {
     pointer-events: auto;
-    animation: ea-flash-toast-in 220ms ease-out;
+    transform-origin: center right;
+    will-change: opacity, transform;
+}
+
+.flash-toast-container--bottom-right .ea-flash-toast:not(.ea-flash-toast--leaving) {
+    animation: ea-flash-toast-in-bottom var(--ea-flash-toast-duration-enter, 280ms) cubic-bezier(0.21, 1.02, 0.73, 1) both;
+}
+
+.flash-toast-container--top-right .ea-flash-toast:not(.ea-flash-toast--leaving) {
+    animation: ea-flash-toast-in-top var(--ea-flash-toast-duration-enter, 280ms) cubic-bezier(0.21, 1.02, 0.73, 1) both;
+}
+
+.flash-toast-container--bottom-right .ea-flash-toast.ea-flash-toast--leaving {
+    animation: ea-flash-toast-out-bottom var(--ea-flash-toast-duration-leave, 220ms) ease-in forwards;
+}
+
+.flash-toast-container--top-right .ea-flash-toast.ea-flash-toast--leaving {
+    animation: ea-flash-toast-out-top var(--ea-flash-toast-duration-leave, 220ms) ease-in forwards;
 }
 
 .flash-toast-container .alert {
+    --ea-flash-toast-bg-base: var(--admin-card);
     margin: 0;
     box-shadow: var(--admin-shadow);
 }
 
-@keyframes ea-flash-toast-in {
+/* EasyAdmin alert backgrounds are tinted with transparent; keep toasts opaque over the UI. */
+.flash-toast-container .alert.alert-primary {
+    --bs-alert-bg: color-mix(in srgb, var(--badge-primary-tone) var(--badge-tint-bg-amount), var(--ea-flash-toast-bg-base));
+}
+
+.flash-toast-container .alert.alert-secondary {
+    --bs-alert-bg: color-mix(in srgb, var(--badge-secondary-tone) var(--badge-tint-bg-amount), var(--ea-flash-toast-bg-base));
+}
+
+.flash-toast-container .alert.alert-success {
+    --bs-alert-bg: color-mix(in srgb, var(--badge-success-tone) var(--badge-tint-bg-amount), var(--ea-flash-toast-bg-base));
+}
+
+.flash-toast-container .alert.alert-info {
+    --bs-alert-bg: color-mix(in srgb, var(--badge-info-tone) var(--badge-tint-bg-amount), var(--ea-flash-toast-bg-base));
+}
+
+.flash-toast-container .alert.alert-warning {
+    --bs-alert-bg: color-mix(in srgb, var(--badge-warning-tone) var(--badge-tint-bg-amount), var(--ea-flash-toast-bg-base));
+}
+
+.flash-toast-container .alert.alert-danger {
+    --bs-alert-bg: color-mix(in srgb, var(--badge-danger-tone) var(--badge-tint-bg-amount), var(--ea-flash-toast-bg-base));
+}
+
+.flash-toast-container .alert.alert-light {
+    --bs-alert-bg: color-mix(in srgb, var(--badge-light-tone) var(--badge-tint-bg-amount), var(--ea-flash-toast-bg-base));
+}
+
+.flash-toast-container .alert.alert-dark {
+    --bs-alert-bg: color-mix(in srgb, var(--badge-dark-tone) var(--badge-tint-bg-amount), var(--ea-flash-toast-bg-base));
+}
+
+@keyframes ea-flash-toast-in-bottom {
     from {
         opacity: 0;
-        transform: translateY(0.5rem);
+        transform: translate3d(0.75rem, 0.75rem, 0) scale(0.98);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes ea-flash-toast-in-top {
+    from {
+        opacity: 0;
+        transform: translate3d(0.75rem, -0.75rem, 0) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes ea-flash-toast-out-bottom {
+    from {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: translate3d(0.5rem, 0.5rem, 0) scale(0.98);
+    }
+}
+
+@keyframes ea-flash-toast-out-top {
+    from {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: translate3d(0.5rem, -0.5rem, 0) scale(0.98);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flash-toast-container .ea-flash-toast {
+        --ea-flash-toast-duration-enter: 0.01ms;
+        --ea-flash-toast-duration-leave: 0.01ms;
+        animation-duration: 0.01ms !important;
     }
 }
 
@@ -682,8 +803,16 @@ body.page-login.ea-light-scheme {
     place-items: unset;
 }
 
-body.page-login .flash-toast-container {
+body.page-login .flash-toast-container--bottom-right {
     inset-block-end: 16px;
+    inset-block-start: auto;
+    inset-inline-end: 16px;
+    inset-inline-start: auto;
+}
+
+body.page-login .flash-toast-container--top-right {
+    inset-block-start: 16px;
+    inset-block-end: auto;
     inset-inline-end: 16px;
     inset-inline-start: auto;
 }
